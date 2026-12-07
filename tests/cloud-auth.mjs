@@ -34,7 +34,14 @@ const schema=JSON.parse(landing.match(/<script type="application\/ld\+json">(.*?
 assert.deepEqual(schema['@graph'].map(node=>[node['@type'],node.alternateName]),[['WebSite','NOX'],['Organization','NOX']]);
 const sitemap=await app1(req('/sitemap.xml'));
 assert.equal(sitemap.headers.get('content-type'),'application/xml; charset=utf-8');
-assert.deepEqual([...((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g))].map(match=>match[1]),['https://nox.example/']);
+const sitemapXml=await sitemap.text();
+assert.deepEqual([...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]),['https://nox.example/','https://nox.example/watch/fivem-cars']);
+assert.match(sitemapXml,/<image:loc>https:\/\/nox\.example\/assets\/logo\.webp<\/image:loc>/);
+const watch=await app1(req('/watch/fivem-cars'));
+assert.equal(watch.status,200);
+const watchHtml=await watch.text();
+const watchSchema=JSON.parse(watchHtml.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+assert.equal(watchSchema['@graph'].find(node=>node['@type']==='VideoObject').embedUrl,'https://www.youtube-nocookie.com/embed/BXpTL0Kh7-U');
 assert.match(await (await app1(req('/robots.txt'))).text(),/Sitemap: https:\/\/nox\.example\/sitemap\.xml/);
 const login=await app1(req('/login'));
 assert.equal(login.status,200);
