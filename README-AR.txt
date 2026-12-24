@@ -74,6 +74,11 @@ node tests/cloud-auth.mjs
 الاختبار يشمل الدخول بين نسختين من الخادم، الحالة المشتركة، رفض إعادة استخدام OAuth،
 إزالة الرتبة، مغادرة السيرفر، انقطاع التحقق، منع CSRF وإبطال جلسة الخروج عبر النسخ.
 
+معاينات المنتجات:
+تُحفظ ملفات MP4 في product-videos/<اسم المنتج>/<اسم الملف الأصلي> باستخدام Git LFS.
+لا تضع ملفات الفيديو داخل site-assets؛ صفحة catalog.html تعرضها من GitHub LFS عند التشغيل.
+أضف الفيديوهات عبر Git LFS مع الحفاظ على أسماء المجلدات والملفات كما هي.
+
 مراجع:
 https://vercel.com/docs/functions/runtimes/node-js
 https://vercel.com/docs/project-configuration/vercel-json

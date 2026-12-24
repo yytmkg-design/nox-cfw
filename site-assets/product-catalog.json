@@ -1,0 +1,463 @@
+{
+  "products": [
+    {
+      "name": "(MLO) Fivem Supply - Vlieghol International Airport",
+      "sourceFolder": "(MLO) Fivem Supply - Vlieghol International Airport",
+      "fileName": "FiveM Supply - Vlieghol International Airport_1080p60 (1) - Trim.mp4",
+      "category": "maps",
+      "bytes": 29911406,
+      "sha256": "be76f519ba4b98ef20580b642954806941abb3ce47e6d058c08404372e106c41",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20Fivem%20Supply%20-%20Vlieghol%20International%20Airport/FiveM%20Supply%20-%20Vlieghol%20International%20Airport_1080p60%20(1)%20-%20Trim.mp4"
+    },
+    {
+      "name": "(MLO) Horizon - Hyper Tech",
+      "sourceFolder": "(MLO) Horizon - Hyper Tech",
+      "fileName": "[MLO] HyperTech Mechanic - GTA 5 FiveM [AVAILABLE NOW]_1080p60.mp4",
+      "category": "maps",
+      "bytes": 53821961,
+      "sha256": "2cf957da6bf96b2913ce4884906168d7dcf1052dd20c9be6ab31680c282c5101",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20Horizon%20-%20Hyper%20Tech/%5BMLO%5D%20HyperTech%20Mechanic%20-%20GTA%205%20FiveM%20%5BAVAILABLE%20NOW%5D_1080p60.mp4"
+    },
+    {
+      "name": "(MLO) Kirow - Finkwiller Fire Station",
+      "sourceFolder": "(MLO) Kirow - Finkwiller Fire Station",
+      "fileName": "Finkwiller Fire Station _ Premium FiveM MLO Showcase (4K) _ K&M Studios_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 81849415,
+      "sha256": "28123bbefd39bd23c265d1b5af8376c64d4d8b7dfc43fc7d7878e9a0b216016a",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20Kirow%20-%20Finkwiller%20Fire%20Station/Finkwiller%20Fire%20Station%20_%20Premium%20FiveM%20MLO%20Showcase%20(4K)%20_%20K%26M%20Studios_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "(MLO) LODStudios - Vinewood PD",
+      "sourceFolder": "(MLO) LODStudios - Vinewood PD",
+      "fileName": "GTA V MLO _ Vinewood Police Department_1080p60 - Trim.mp4",
+      "category": "maps",
+      "bytes": 123273974,
+      "sha256": "6bee8d72ac1066667fd3c94da9abf9f5bcebcbeb92bd4e5f56733d52491aa732",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20LODStudios%20-%20Vinewood%20PD/GTA%20V%20MLO%20_%20Vinewood%20Police%20Department_1080p60%20-%20Trim.mp4"
+    },
+    {
+      "name": "(MLO) RedDEV - Cité Plage (2 versions)",
+      "sourceFolder": "(MLO) RedDEV - Cité Plage (2 versions)",
+      "fileName": "[MLO FiveM] Gang base Cité Francais Plage Ghetto version FiveM ready 2025_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 61801091,
+      "sha256": "3ec1773d7631270b66f31694e9aa3898d6fad082f81947fd7edffba34ae73371",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20RedDEV%20-%20Cit%C3%A9%20Plage%20(2%20versions)/%5BMLO%20FiveM%5D%20Gang%20base%20Cit%C3%A9%20Francais%20Plage%20Ghetto%20version%20FiveM%20ready%202025_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "(MLO) TrooperCorentin - Atmosphere Apartment",
+      "sourceFolder": "(MLO) TrooperCorentin - Atmosphere Apartment",
+      "fileName": "Atmosphere Apartment Complexes + Script - MLO (FiveM_GTA5)_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 49692132,
+      "sha256": "c41472602f2a628997b61a29d94d9bffa02ce7f80debb7077648f0284ddf3d1b",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20TrooperCorentin%20-%20Atmosphere%20Apartment/Atmosphere%20Apartment%20Complexes%20%2B%20Script%20-%20MLO%20(FiveM_GTA5)_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "(MLO) TStudio - Vinewood Residence",
+      "sourceFolder": "(MLO) TStudio - Vinewood Residence",
+      "fileName": "[MLO] Vinewood Park Residences GTA RP FiveM_1080p.mp4",
+      "category": "maps",
+      "bytes": 51594230,
+      "sha256": "8b77800c30f8197abc7269e50f4597be7b5465d3c8d3c02f56146966db8fa722",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20TStudio%20-%20Vinewood%20Residence/%5BMLO%5D%20Vinewood%20Park%20Residences%20GTA%20RP%20FiveM_1080p.mp4"
+    },
+    {
+      "name": "[A19-customs] carspacks",
+      "sourceFolder": "[A19-customs] carspacks",
+      "fileName": "60+ Lore-Friendly Cars RELEASED – The BIGGEST FIVEM VEHICLE UPDATE!_1080p.mp4",
+      "category": "cars",
+      "bytes": 71220037,
+      "sha256": "6811cbffa821042a98cee26274892513611b1962ef1b27cb6c27ed996f9343f6",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/%5BA19-customs%5D%20carspacks/60%2B%20Lore-Friendly%20Cars%20RELEASED%20%E2%80%93%20The%20BIGGEST%20FIVEM%20VEHICLE%20UPDATE!_1080p.mp4"
+    },
+    {
+      "name": "[fivema]",
+      "sourceFolder": "[fivema]",
+      "fileName": "Vinewood Medical Center _ Best Hospital FiveM MLO Map _ GTA V RP_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 85468059,
+      "sha256": "183a49c125f144fe9216b5ac939dc05855cc84888ce7caf05b2662d5c820115d",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/%5Bfivema%5D/Vinewood%20Medical%20Center%20_%20Best%20Hospital%20FiveM%20MLO%20Map%20_%20GTA%20V%20RP_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "[iop]",
+      "sourceFolder": "[iop]",
+      "fileName": "Sandy Shores Downtown _ [FiveM Mapping - MLO Interiors]_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 35691472,
+      "sha256": "ea56017c8cd9f1cef3b83a1cc7725e3e446f27f0a21d1b3166a945d15a3fd7fe",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/%5Biop%5D/Sandy%20Shores%20Downtown%20_%20%5BFiveM%20Mapping%20-%20MLO%20Interiors%5D_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "[patoche]",
+      "sourceFolder": "[patoche]",
+      "fileName": "Patoche Secret Bunker   Shadow Complex   ( TRAILER ) ( MAP + SCRIPT ) ( FIVEM )_1080p.mp4",
+      "category": "maps",
+      "bytes": 87516481,
+      "sha256": "84c4a69e2fcc34d81c6c22068590ea36ec00ceb79a8fd9724eb8de3503277a2c",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/%5Bpatoche%5D/Patoche%20Secret%20Bunker%20%20%20Shadow%20Complex%20%20%20(%20TRAILER%20)%20(%20MAP%20%2B%20SCRIPT%20)%20(%20FIVEM%20)_1080p.mp4"
+    },
+    {
+      "name": "0X5_21MAP",
+      "sourceFolder": "0X5_21MAP",
+      "fileName": "Fivem  PvP Pack v1.0 - 21 Maps - SKF STORE (1080p, h264) - Trim.mp4",
+      "category": "pvp",
+      "bytes": 15168108,
+      "sha256": "1920ce96dd2907598933dca91561b508e9313e3c80b756da1d223399a794f7ca",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/0X5_21MAP/Fivem%20%20PvP%20Pack%20v1.0%20-%2021%20Maps%20-%20SKF%20STORE%20(1080p%2C%20h264)%20-%20Trim.mp4"
+    },
+    {
+      "name": "9labs_scootererental",
+      "sourceFolder": "9labs_scootererental",
+      "fileName": "FiveM _ Scooter rental system update _ ESX QBOX QBCORE_1080p60 - Trim.mp4",
+      "category": "scripts",
+      "bytes": 14893677,
+      "sha256": "4742fdd9fa599262ad6318c37cdc2a9dd89214f60cfdf4ebd1607c20b2326679",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/9labs_scootererental/FiveM%20_%20Scooter%20rental%20system%20update%20_%20ESX%20QBOX%20QBCORE_1080p60%20-%20Trim.mp4"
+    },
+    {
+      "name": "2121",
+      "sourceFolder": "2121",
+      "fileName": "[OLD] Sandy Shores Hospital [FiveM MLO - GTA V Interior]_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 48007002,
+      "sha256": "a0023876cae59735a16b6a99b4fdd9305c90e91dd3be179d57ee42d0db1c52b1",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/2121/%5BOLD%5D%20Sandy%20Shores%20Hospital%20%5BFiveM%20MLO%20-%20GTA%20V%20Interior%5D_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "AeronModding_PoliceStation",
+      "sourceFolder": "AeronModding_PoliceStation",
+      "fileName": "FiveM Maps - Police Station_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 53838603,
+      "sha256": "6062424d755ea34b2a03c0a0f8bb2323e4cbd5dc0f9521c2c3bc9389b270b947",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/AeronModding_PoliceStation/FiveM%20Maps%20-%20Police%20Station_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "artex_davis_station.pack (1)",
+      "sourceFolder": "artex_davis_station.pack (1)",
+      "fileName": "DAVIS POLICE DEPARTMENT - GTA V MLO FIVEM_1080p (1) - Trim.mp4",
+      "category": "maps",
+      "bytes": 15921743,
+      "sha256": "4533e0e4030ebe6e3d47d775cbe158901f65b2a64e5ef39a9809eae11c43575f",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/artex_davis_station.pack%20(1)/DAVIS%20POLICE%20DEPARTMENT%20-%20GTA%20V%20MLO%20FIVEM_1080p%20(1)%20-%20Trim.mp4"
+    },
+    {
+      "name": "AshRigs_Vinewood_lspd",
+      "sourceFolder": "AshRigs_Vinewood_lspd",
+      "fileName": "Vinewood Police HQ - Modular - Fivem MLO_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 26450581,
+      "sha256": "680f05ced9e1dbde9ebc371984f7e93661fefaf7337e3091af8f3e80e4a97508",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/AshRigs_Vinewood_lspd/Vinewood%20Police%20HQ%20-%20Modular%20-%20Fivem%20MLO_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "brnx_courthouse",
+      "sourceFolder": "brnx_courthouse",
+      "fileName": "Courthouse and Offices _ Courthouse MLO Map for FiveM _ GTA V RP_1080p60 - Trim.mp4",
+      "category": "maps",
+      "bytes": 76257981,
+      "sha256": "49880ac068146acbd3ae2d3f578ef1f6752b85a94ec93203a97e0a19e1aad845",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/brnx_courthouse/Courthouse%20and%20Offices%20_%20Courthouse%20MLO%20Map%20for%20FiveM%20_%20GTA%20V%20RP_1080p60%20-%20Trim.mp4"
+    },
+    {
+      "name": "cfx_bdev_mrpd",
+      "sourceFolder": "cfx_bdev_mrpd",
+      "fileName": "[FiveM Maps] Mission Row Police Department (MRPD) MLO _ FiveM GTA 5 Roleplay_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 43522323,
+      "sha256": "c88e22a28ff2ed86d9336f568a8476120a34d5f1fbc8464c403a6f7a14fd1259",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cfx_bdev_mrpd/%5BFiveM%20Maps%5D%20Mission%20Row%20Police%20Department%20(MRPD)%20MLO%20_%20FiveM%20GTA%205%20Roleplay_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "cfx-gomstyling-southsidetunershop",
+      "sourceFolder": "cfx-gomstyling-southsidetunershop",
+      "fileName": "South Side TUNERSHOP _ MLO Interior _ GTA 5 FiveM _ gom-modeling.com_1080p.mp4",
+      "category": "maps",
+      "bytes": 20219373,
+      "sha256": "159e9a05ef29e599e715dda75278794a0d63ba6f6322c959b3c763cc05ab196c",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cfx-gomstyling-southsidetunershop/South%20Side%20TUNERSHOP%20_%20MLO%20Interior%20_%20GTA%205%20FiveM%20_%20gom-modeling.com_1080p.mp4"
+    },
+    {
+      "name": "cfx-helnius-tower",
+      "sourceFolder": "cfx-helnius-tower",
+      "fileName": "Fleeca Bank Tower - FiveM Map_1080p.mp4",
+      "category": "maps",
+      "bytes": 44895012,
+      "sha256": "737e9e6a784ba7d5281b95a98b5cc15ed5f357a0f5099025ee83d5a04a16e17e",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cfx-helnius-tower/Fleeca%20Bank%20Tower%20-%20FiveM%20Map_1080p.mp4"
+    },
+    {
+      "name": "cfx-nteam-newcity",
+      "sourceFolder": "cfx-nteam-newcity",
+      "fileName": "NEW CITY - 20 NEW BUILDINGS [FIVEM MAP]_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 56652203,
+      "sha256": "b77e8da98d6ba27b73b1a2d0e85cf29e72807800df6953c8c0da4e70c15dcbcd",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cfx-nteam-newcity/NEW%20CITY%20-%2020%20NEW%20BUILDINGS%20%5BFIVEM%20MAP%5D_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "cfx-nteam-newlake",
+      "sourceFolder": "cfx-nteam-newlake",
+      "fileName": "NEW LAKE [FiveM MLO - GTA V Interior]_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 51843271,
+      "sha256": "53b0a4ce94541eedf2b4506234e079e41c8140109796abd392d2f9581509af2c",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cfx-nteam-newlake/NEW%20LAKE%20%5BFiveM%20MLO%20-%20GTA%20V%20Interior%5D_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "cityhall",
+      "sourceFolder": "cityhall",
+      "fileName": "GTA5RP - Clawles Cityhall - Clawles (1080p, h264) - Trim.mp4",
+      "category": "maps",
+      "bytes": 47797956,
+      "sha256": "873f5aa461e0918e6830d601d1cbfaccc514ed82b9ba6eedf20ec9db48b05224",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cityhall/GTA5RP%20-%20Clawles%20Cityhall%20-%20Clawles%20(1080p%2C%20h264)%20-%20Trim.mp4"
+    },
+    {
+      "name": "Crypte",
+      "sourceFolder": "Crypte",
+      "fileName": "GTA V FiveM Halloween Mapping - MLO _ Horror Crypt_1080p60.mp4",
+      "category": "maps",
+      "bytes": 11236854,
+      "sha256": "bad9ba553d9c4d5db6fb85b8b36e9ea88f41fa2b0086190147ed363b9b83926e",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/Crypte/GTA%20V%20FiveM%20Halloween%20Mapping%20-%20MLO%20_%20Horror%20Crypt_1080p60.mp4"
+    },
+    {
+      "name": "dc_prime_l",
+      "sourceFolder": "dc_prime_l",
+      "fileName": "DC _ Cars – PD Pack 2.0 (25 Vehicles _ 5 Departments)_1080p - Trim.mp4",
+      "category": "cars",
+      "bytes": 57653494,
+      "sha256": "3f6e732ed3a0e6926e0ed0a6995995d684ed8884998d082065ea054c74610858",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/dc_prime_l/DC%20_%20Cars%20%E2%80%93%20PD%20Pack%202.0%20(25%20Vehicles%20_%205%20Departments)_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "DoItDigital_20_PVP_MAPS",
+      "sourceFolder": "DoItDigital_20_PVP_MAPS",
+      "fileName": "FiveM & GTA V Map _ 20 PvP Maps (Diverse Collection)_1080p60 - Trim.mp4",
+      "category": "pvp",
+      "bytes": 55355383,
+      "sha256": "33dca1428740d9a4b345fc3a221184436e28761bf171a0f466f39c1d3b06e38e",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/DoItDigital_20_PVP_MAPS/FiveM%20%26%20GTA%20V%20Map%20_%2020%20PvP%20Maps%20(Diverse%20Collection)_1080p60%20-%20Trim.mp4"
+    },
+    {
+      "name": "DoItDigital_Cardealership",
+      "sourceFolder": "DoItDigital_Cardealership",
+      "fileName": "FiveM CAR DEALERSHIP MLO _ Luxury Showroom with Full Interior & Rooftop Display Deck_1080p60 - Trim.mp4",
+      "category": "maps",
+      "bytes": 7727535,
+      "sha256": "47aaa3a7508c473ba015d78cd7305a24069d15d7589ff86cbb6c898d4be673a6",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/DoItDigital_Cardealership/FiveM%20CAR%20DEALERSHIP%20MLO%20_%20Luxury%20Showroom%20with%20Full%20Interior%20%26%20Rooftop%20Display%20Deck_1080p60%20-%20Trim.mp4"
+    },
+    {
+      "name": "energy_atlantiscasino",
+      "sourceFolder": "energy_atlantiscasino",
+      "fileName": "[MLO] Casino Atlantis Hotel Club - GTA 5 FiveM [AVAILABLE NOW]_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 53196259,
+      "sha256": "2f70429535136eabbec7dca402254f54a2d96e09939957332c5a322269b8018c",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/energy_atlantiscasino/%5BMLO%5D%20Casino%20Atlantis%20Hotel%20Club%20-%20GTA%205%20FiveM%20%5BAVAILABLE%20NOW%5D_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "energy_overspeed",
+      "sourceFolder": "energy_overspeed",
+      "fileName": "[MLO] OverSpeed Mechanic_Dealership - GTA 5 FiveM [AVAILABLE NOW]_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 38053125,
+      "sha256": "8cfbbba37b81f497f7c358a0b8e4557b35177cf2230cbeb984c73357103c66f6",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/energy_overspeed/%5BMLO%5D%20OverSpeed%20Mechanic_Dealership%20-%20GTA%205%20FiveM%20%5BAVAILABLE%20NOW%5D_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "energy_rockfordhospital",
+      "sourceFolder": "energy_rockfordhospital",
+      "fileName": "[MLO] Rockford Hills Medical Center - Mechanic GTA 5 FiveM [AVAILABLE NOW]_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 25658838,
+      "sha256": "d0a438ff35850228f65a902b2ca1415665999e0cd988e3a57ab51f74cbc6feef",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/energy_rockfordhospital/%5BMLO%5D%20Rockford%20Hills%20Medical%20Center%20-%20Mechanic%20GTA%205%20FiveM%20%5BAVAILABLE%20NOW%5D_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "fast-helicam",
+      "sourceFolder": "fast-helicam",
+      "fileName": "FiveM - Helicopter Camera _ Fast Scripts_1080p - Trim.mp4",
+      "category": "scripts",
+      "bytes": 26045847,
+      "sha256": "8e095b6fcf0bca340fda756490c6d8295516320640574b0bd92b75fe3e05e555",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/fast-helicam/FiveM%20-%20Helicopter%20Camera%20_%20Fast%20Scripts_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "fiv3devs_pillbox",
+      "sourceFolder": "fiv3devs_pillbox",
+      "fileName": "[MLO] New Pillbox Hill Hospital - Fiv3Devs GTA 5 FiveM [AVAILABLE NOW]_1080p60.mp4",
+      "category": "maps",
+      "bytes": 161151398,
+      "sha256": "b66dd72bb0e3c3ca51ec5559a087f7f18090c0057fdd9396f16db1a7c3e0611f",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/fiv3devs_pillbox/%5BMLO%5D%20New%20Pillbox%20Hill%20Hospital%20-%20Fiv3Devs%20GTA%205%20FiveM%20%5BAVAILABLE%20NOW%5D_1080p60.mp4"
+    },
+    {
+      "name": "gabz_pillbox_hospital-nox",
+      "sourceFolder": "gabz_pillbox_hospital-nox",
+      "fileName": "GTA V Interior_ Pillbox Hospital V2 _ NEW UPDATE_1080p.mp4",
+      "category": "maps",
+      "bytes": 31257101,
+      "sha256": "af3e8a1d1a6754aceb7f8f15e6d80404a076824fbe073066b845813d69dd4510",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/gabz_pillbox_hospital-nox/GTA%20V%20Interior_%20Pillbox%20Hospital%20V2%20_%20NEW%20UPDATE_1080p.mp4"
+    },
+    {
+      "name": "GaznaCity",
+      "sourceFolder": "GaznaCity",
+      "fileName": "FiveM Map _ War Torn Arabian City!  Gazna City _1080p60.mp4",
+      "category": "maps",
+      "bytes": 71477567,
+      "sha256": "4ba3ecccd340cd14aff8b1f743ef4f325608048cf876f26c173c5181b8979b5f",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/GaznaCity/FiveM%20Map%20_%20War%20Torn%20Arabian%20City!%20%20Gazna%20City%20_1080p60.mp4"
+    },
+    {
+      "name": "gta 6",
+      "sourceFolder": "gta 6",
+      "fileName": "YTSave.to_YouTube_Media__tvVDHwIoKY_GTA-VI-Pause-Menu-3D-Map-for-FiveM-Best-All-in-One-Script_001_1440p - Trim.mp4",
+      "category": "scripts",
+      "bytes": 64028994,
+      "sha256": "09d0b25c1d4b4f4ddf0d6db328954bd3522bb3211b3448f4f25850b42d199aa2",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/gta%206/YTSave.to_YouTube_Media__tvVDHwIoKY_GTA-VI-Pause-Menu-3D-Map-for-FiveM-Best-All-in-One-Script_001_1440p%20-%20Trim.mp4"
+    },
+    {
+      "name": "hane_santos_tuners",
+      "sourceFolder": "hane_santos_tuners",
+      "fileName": "FiveM Map _ Santos Tuners Teaser _ %30 Black Friday Sale_1080p60.mp4",
+      "category": "maps",
+      "bytes": 10908815,
+      "sha256": "4c7567c7f7ca03372ce8c4741238d51d0c4e0d8b8b96300ce3354159f039db27",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/hane_santos_tuners/FiveM%20Map%20_%20Santos%20Tuners%20Teaser%20_%20%2530%20Black%20Friday%20Sale_1080p60.mp4"
+    },
+    {
+      "name": "Hate Development - Radioactive Zone",
+      "sourceFolder": "Hate Development - Radioactive Zone",
+      "fileName": "Fivem Radioactive Zone Map _ Hate Development_1080p60 (1).mp4",
+      "category": "maps",
+      "bytes": 31735280,
+      "sha256": "35bf390137c0b5e24827e0ec0eb4712ba386f0d4fd6c730264ba3206e22978ef",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/Hate%20Development%20-%20Radioactive%20Zone/Fivem%20Radioactive%20Zone%20Map%20_%20Hate%20Development_1080p60%20(1).mp4"
+    },
+    {
+      "name": "int-alta-policestation",
+      "sourceFolder": "int-alta-policestation",
+      "fileName": "Alta Police Department - FiveM MLO_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 35855377,
+      "sha256": "f6dc3ee74273a52ddc7b447eeef163deabfc9fac16c9d02d44d8ba4e87263b90",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/int-alta-policestation/Alta%20Police%20Department%20-%20FiveM%20MLO_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "loop-scoot",
+      "sourceFolder": "loop-scoot",
+      "fileName": "nox0.mp4",
+      "category": "cars",
+      "bytes": 45376825,
+      "sha256": "b9c3dff339be02b097ebaaf92ea8b1b1a58844e5e897e7ae41171e1cfe3d3ccd",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/loop-scoot/nox0.mp4"
+    },
+    {
+      "name": "madissu_fishingshop01",
+      "sourceFolder": "madissu_fishingshop01",
+      "fileName": "FISHERMAN`S SHOP _ FIVEM MLO TEBEX_1080p60 - Trim.mp4",
+      "category": "maps",
+      "bytes": 7305084,
+      "sha256": "0aa72e6ddb4ae5356d03eee52fc9ab8ca8cfdd11f35e5a1f3adacb7ab1c2fc3c",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/madissu_fishingshop01/FISHERMAN%60S%20SHOP%20_%20FIVEM%20MLO%20TEBEX_1080p60%20-%20Trim.mp4"
+    },
+    {
+      "name": "map",
+      "sourceFolder": "map",
+      "fileName": "Bolingbroke Prison [FiveM MLO - GTA V Interior]_1080p.mp4",
+      "category": "maps",
+      "bytes": 82273254,
+      "sha256": "8a59d68843952d6f8fcae1f037c062b5de55de6c1906d44003e4cf2caa0df641",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/map/Bolingbroke%20Prison%20%5BFiveM%20MLO%20-%20GTA%20V%20Interior%5D_1080p.mp4"
+    },
+    {
+      "name": "molo_cityhall",
+      "sourceFolder": "molo_cityhall",
+      "fileName": "FiveM Maps - Cityhall_1080p.mp4",
+      "category": "maps",
+      "bytes": 46163089,
+      "sha256": "66f7d05a3e66b160ff1f1dce848eb4b9278393eeba58fe2fe9c4d7e7c4ce4c4b",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/molo_cityhall/FiveM%20Maps%20-%20Cityhall_1080p.mp4"
+    },
+    {
+      "name": "NOX0010",
+      "sourceFolder": "NOX0010",
+      "fileName": "[MLO] Mission Row Police Department _ GTA 5, FiveM Interior_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 42094883,
+      "sha256": "5039acc0b73445eb391ccc00b9dff0125a6c5adc2855c1c51cb0577a09c1ebc9",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/NOX0010/%5BMLO%5D%20Mission%20Row%20Police%20Department%20_%20GTA%205%2C%20FiveM%20Interior_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "nteam-mechanic",
+      "sourceFolder": "nteam-mechanic",
+      "fileName": "CC Mechanic _ Vehicle Inspection _ Car Wash [FiveM MLO - GTA V Interior]_1080p.mp4",
+      "category": "maps",
+      "bytes": 44870699,
+      "sha256": "96216fdb739e6e4ad9c0028ee20ed8fe93eb3010751338186a91dc9bd9ac1f59",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/nteam-mechanic/CC%20Mechanic%20_%20Vehicle%20Inspection%20_%20Car%20Wash%20%5BFiveM%20MLO%20-%20GTA%20V%20Interior%5D_1080p.mp4"
+    },
+    {
+      "name": "opoo",
+      "sourceFolder": "opoo",
+      "fileName": "[MLO] Paleto Car Dealer V1 FiveM GTA 5 RP Interior_1080p.mp4",
+      "category": "maps",
+      "bytes": 31656876,
+      "sha256": "a1c2ce348151691df05766f5cea0810039b52c79e6f5f2203b02b723e7fd988a",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/opoo/%5BMLO%5D%20Paleto%20Car%20Dealer%20V1%20FiveM%20GTA%205%20RP%20Interior_1080p.mp4"
+    },
+    {
+      "name": "Prompt_Mrpd+Scripts",
+      "sourceFolder": "Prompt_Mrpd+Scripts",
+      "fileName": "vidssave.com MRPD Trailer _ [FiveM MLO - GTA V Interior] 720P.mp4",
+      "category": "maps",
+      "bytes": 34834945,
+      "sha256": "558b61a3cc7b4827fcfc40938789c90aab61c3f98041a98c3b6cc4006dadbc36",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/Prompt_Mrpd%2BScripts/vidssave.com%20MRPD%20Trailer%20_%20%5BFiveM%20MLO%20-%20GTA%20V%20Interior%5D%20720P.mp4"
+    },
+    {
+      "name": "tc-driveline",
+      "sourceFolder": "tc-driveline",
+      "fileName": "Driveline Garage - Mechanic - MLO - (GTA5_FiveM)_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 26890573,
+      "sha256": "7a7be0a0ff6aff4aac609170c1f459883f6ff6d4bae9e61cfd9ab6e734820aa8",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/tc-driveline/Driveline%20Garage%20-%20Mechanic%20-%20MLO%20-%20(GTA5_FiveM)_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "tstudio_alamo_island",
+      "sourceFolder": "tstudio_alamo_island",
+      "fileName": "[MLO] Alamo Island FiveM GTA 5 RP Exterior_Interior_1080p.mp4",
+      "category": "maps",
+      "bytes": 84480620,
+      "sha256": "5f478bf8932e56ecd1e5eaf0b64b18ea09f004b7d81c2f0941ae40eb44f4fd35",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/tstudio_alamo_island/%5BMLO%5D%20Alamo%20Island%20FiveM%20GTA%205%20RP%20Exterior_Interior_1080p.mp4"
+    },
+    {
+      "name": "tstudio_mrpd",
+      "sourceFolder": "tstudio_mrpd",
+      "fileName": "[MLO] Mission Row Police Department Teaser FiveM GTA 5 RP Interior_1080p - Trim.mp4",
+      "category": "maps",
+      "bytes": 16305549,
+      "sha256": "efa8be752dc2af1586038839f3c680c67989ca9ac33f9a0820c2ea3f9c2f8500",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/tstudio_mrpd/%5BMLO%5D%20Mission%20Row%20Police%20Department%20Teaser%20FiveM%20GTA%205%20RP%20Interior_1080p%20-%20Trim.mp4"
+    },
+    {
+      "name": "vertexgroup_legendary_motorsport",
+      "sourceFolder": "vertexgroup_legendary_motorsport",
+      "fileName": "[FIVEM][MLO] _ Legendary Motorsport_1080p - Trim.mp4",
+      "category": "cars",
+      "bytes": 35937066,
+      "sha256": "928afd3a215a3b548ae630117b5c78a5d67af1118bd912ade1ab307a25f39ce6",
+      "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/vertexgroup_legendary_motorsport/%5BFIVEM%5D%5BMLO%5D%20_%20Legendary%20Motorsport_1080p%20-%20Trim.mp4"
+    }
+  ]
+}
