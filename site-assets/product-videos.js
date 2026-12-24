@@ -31,11 +31,12 @@ async function renderProductVideos(){
       const body=document.createElement('div');body.className='file-product-body';
       const heading=document.createElement('div');heading.className='file-product-heading';
       const id=document.createElement('span');id.className='product-id';id.textContent=`#${item.id}`;id.setAttribute('aria-label',`Product ID ${item.id}`);
+      const release=document.createElement('span');release.className='file-release';release.textContent='FiveM';
       const type=document.createElement('span');type.className='file-extension';type.textContent=category.toUpperCase();heading.append(type);
       const title=document.createElement('h3');title.dir='auto';title.textContent=item.name;
       const bottom=document.createElement('div');bottom.className='file-product-bottom';
       const order=document.createElement('a');order.className='file-order';order.href='https://discord.com/channels/1541287033337675826';order.target='_blank';order.rel='noopener';order.textContent=words.order;bottom.append(order);
-      heading.prepend(id);body.append(heading,title,bottom);card.append(media,body);videoContainer.append(card);
+      heading.prepend(id);heading.append(release);body.append(heading,title,bottom);card.append(media,body);videoContainer.append(card);
     }
   }catch{if(videoCount)videoCount.textContent='تعذّر تحميل الفيديوهات';}
 }
