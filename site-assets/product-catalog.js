@@ -18,7 +18,7 @@ function renderCatalog(){
   for(const item of shown){
     const card=document.createElement('article');card.className='file-product catalog-product';
     const media=document.createElement('div');media.className='catalog-video-wrap';
-    const video=document.createElement('video');video.controls=true;video.preload='none';video.playsInline=true;video.setAttribute('aria-label',item.name);
+    const video=document.createElement('video');video.controls=true;video.preload='metadata';video.playsInline=true;video.setAttribute('aria-label',item.name);
     const source=document.createElement('source');source.src=item.url;source.type='video/mp4';video.append(source);
     const failure=document.createElement('p');failure.className='catalog-video-error';failure.hidden=true;
     const direct=document.createElement('a');direct.href=item.url;direct.target='_blank';direct.rel='noopener';direct.textContent=words.error;
