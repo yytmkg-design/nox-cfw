@@ -1,0 +1,44 @@
+const videoWords={
+  ar:{titles:{maps:'الخرائط',scripts:'السكربتات'},count:n=>`${n} فيديو معاينة`,order:'افتح تذكرة للطلب ↗',file:'ملف الفيديو',error:'تعذّر تشغيل المعاينة. افتح الفيديو مباشرة.'},
+  en:{titles:{maps:'Maps',scripts:'Scripts'},count:n=>`${n} video previews`,order:'Open a ticket to order ↗',file:'Video file',error:'Preview could not play. Open the video directly.'},
+  fr:{titles:{maps:'Maps',scripts:'Scripts'},count:n=>`${n} aperçus vidéo`,order:'Commander via un ticket ↗',file:'Fichier vidéo',error:'La vidéo ne peut pas être lue. Ouvrez-la directement.'},
+  tr:{titles:{maps:'Haritalar',scripts:'Scriptler'},count:n=>`${n} video önizlemesi`,order:'Sipariş için bilet aç ↗',file:'Video dosyası',error:'Önizleme oynatılamadı. Videoyu doğrudan açın.'}
+};
+const videoContainer=document.querySelector('[data-product-category]');
+const videoCount=document.querySelector('[data-video-product-count]');
+async function renderProductVideos(){
+  if(!videoContainer)return;
+  const category=videoContainer.dataset.productCategory;
+  const lang=document.querySelector('#language')?.value||'ar';
+  const words=videoWords[lang]||videoWords.ar;
+  const pageTitle=document.querySelector('[data-video-page-title]');
+  if(pageTitle)pageTitle.textContent=words.titles[category]||category.toUpperCase();
+  videoContainer.querySelectorAll('.video-product-card').forEach(card=>card.remove());
+  try{
+    const response=await fetch('product-videos.json');
+    if(!response.ok)throw Error();
+    const catalog=await response.json();
+    const items=catalog.products.filter(item=>item.category===category);
+    if(videoCount)videoCount.textContent=words.count(items.length);
+    for(const item of items){
+      const card=document.createElement('article');card.className='file-product catalog-product video-product-card';
+      const media=document.createElement('div');media.className='catalog-video-wrap';
+      const video=document.createElement('video');video.controls=true;video.preload='metadata';video.playsInline=true;video.setAttribute('aria-label',item.name);
+      const source=document.createElement('source');source.src=item.url;source.type='video/mp4';video.append(source);
+      const failure=document.createElement('p');failure.className='catalog-video-error';failure.hidden=true;
+      const direct=document.createElement('a');direct.href=item.url;direct.target='_blank';direct.rel='noopener';direct.textContent=words.error;
+      failure.append(direct);video.addEventListener('error',()=>{failure.hidden=false;});media.append(video,failure);
+      const body=document.createElement('div');body.className='file-product-body';
+      const heading=document.createElement('div');heading.className='file-product-heading';
+      const release=document.createElement('span');release.className='file-release';release.textContent='FiveM';
+      const type=document.createElement('span');type.className='file-extension';type.textContent=category.toUpperCase();heading.append(release,type);
+      const title=document.createElement('h3');title.dir='auto';title.textContent=item.name;
+      const file=document.createElement('p');file.className='catalog-file-name';file.dir='ltr';file.textContent=`${words.file}: ${item.fileName}`;
+      const bottom=document.createElement('div');bottom.className='file-product-bottom';
+      const order=document.createElement('a');order.className='file-order';order.href='https://discord.com/channels/1541287033337675826';order.target='_blank';order.rel='noopener';order.textContent=words.order;bottom.append(order);
+      body.append(heading,title,file,bottom);card.append(media,body);videoContainer.append(card);
+    }
+  }catch{if(videoCount)videoCount.textContent='تعذّر تحميل الفيديوهات';}
+}
+renderProductVideos();
+document.querySelector('#language')?.addEventListener('change',renderProductVideos);

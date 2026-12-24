@@ -76,7 +76,7 @@ node tests/cloud-auth.mjs
 
 معاينات المنتجات:
 تُحفظ ملفات MP4 في product-videos/<اسم المنتج>/<اسم الملف الأصلي> باستخدام Git LFS.
-لا تضع ملفات الفيديو داخل site-assets؛ صفحة catalog.html تعرضها من GitHub LFS عند التشغيل.
+لا تضع ملفات الفيديو داخل site-assets؛ صفحات Maps وCars وScripts وPVP تعرض فيديو المنتج من GitHub LFS عند التشغيل.
 أضف الفيديوهات عبر Git LFS مع الحفاظ على أسماء المجلدات والملفات كما هي.
 
 مراجع:
