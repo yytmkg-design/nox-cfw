@@ -21,22 +21,23 @@ async function renderProductVideos(){
     const items=catalog.products.filter(item=>item.category===category);
     if(videoCount)videoCount.textContent=words.count(items.length);
     for(const item of items){
-      const card=document.createElement('article');card.className='file-product catalog-product video-product-card';
+      const card=document.createElement('article');card.className='file-product catalog-product video-product-card';card.id=`product-${item.id}`;
       const media=document.createElement('div');media.className='catalog-video-wrap';
-      const video=document.createElement('video');video.controls=true;video.preload='metadata';video.playsInline=true;video.setAttribute('aria-label',item.name);
+      const video=document.createElement('video');video.controls=true;video.preload='metadata';video.playsInline=true;video.poster=item.poster;video.setAttribute('aria-label',item.name);
       const source=document.createElement('source');source.src=item.url;source.type='video/mp4';video.append(source);
       const failure=document.createElement('p');failure.className='catalog-video-error';failure.hidden=true;
       const direct=document.createElement('a');direct.href=item.url;direct.target='_blank';direct.rel='noopener';direct.textContent=words.error;
       failure.append(direct);video.addEventListener('error',()=>{failure.hidden=false;});media.append(video,failure);
       const body=document.createElement('div');body.className='file-product-body';
       const heading=document.createElement('div');heading.className='file-product-heading';
+      const id=document.createElement('span');id.className='product-id';id.textContent=`#${item.id}`;id.setAttribute('aria-label',`Product ID ${item.id}`);
       const release=document.createElement('span');release.className='file-release';release.textContent='FiveM';
       const type=document.createElement('span');type.className='file-extension';type.textContent=category.toUpperCase();heading.append(release,type);
       const title=document.createElement('h3');title.dir='auto';title.textContent=item.name;
       const file=document.createElement('p');file.className='catalog-file-name';file.dir='ltr';file.textContent=`${words.file}: ${item.fileName}`;
       const bottom=document.createElement('div');bottom.className='file-product-bottom';
       const order=document.createElement('a');order.className='file-order';order.href='https://discord.com/channels/1541287033337675826';order.target='_blank';order.rel='noopener';order.textContent=words.order;bottom.append(order);
-      body.append(heading,title,file,bottom);card.append(media,body);videoContainer.append(card);
+      heading.prepend(id);body.append(heading,title,file,bottom);card.append(media,body);videoContainer.append(card);
     }
   }catch{if(videoCount)videoCount.textContent='تعذّر تحميل الفيديوهات';}
 }
