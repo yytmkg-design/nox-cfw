@@ -35,7 +35,7 @@ async function renderProductVideos(){
       const type=document.createElement('span');type.className='file-extension';type.textContent=category.toUpperCase();heading.append(type);
       const title=document.createElement('h3');title.dir='auto';title.textContent=item.name;
       const bottom=document.createElement('div');bottom.className='file-product-bottom';
-      const price=document.createElement('div');price.className='file-price';const amount=document.createElement('b');amount.textContent=`$${item.price}`;const currency=document.createElement('span');currency.textContent='USD';price.append(amount,currency);
+      const price=document.createElement('div');price.className='file-price';const prices=Array.isArray(item.price)?item.price:[item.price];prices.forEach((value,index)=>{if(index){const separator=document.createElement('span');separator.className='file-price-separator';separator.textContent='/';price.append(separator);}const amount=document.createElement('b');amount.textContent=`$${value}`;const currency=document.createElement('span');currency.textContent='USD';price.append(amount,currency);});
       const order=document.createElement('a');order.className='file-order';order.href='https://discord.com/channels/1541287033337675826';order.target='_blank';order.rel='noopener';order.textContent=words.order;bottom.append(price,order);
       heading.prepend(id);heading.append(release);body.append(heading,title,bottom);card.append(media,body);videoContainer.append(card);
     }
