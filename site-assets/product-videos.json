@@ -10,7 +10,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20Fivem%20Supply%20-%20Vlieghol%20International%20Airport/FiveM%20Supply%20-%20Vlieghol%20International%20Airport_1080p60%20(1)%20-%20Trim.mp4",
       "id": 8242,
       "poster": "assets/product-posters/8242.jpg",
-      "sourceUrl": "https://www.youtube.com/watch?v=-K1dWWSs7fs"
+      "sourceUrl": "https://www.youtube.com/watch?v=-K1dWWSs7fs",
+      "price": 5
     },
     {
       "name": "HyperTech Mechanic",
@@ -22,7 +23,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20Horizon%20-%20Hyper%20Tech/%5BMLO%5D%20HyperTech%20Mechanic%20-%20GTA%205%20FiveM%20%5BAVAILABLE%20NOW%5D_1080p60.mp4",
       "id": 8243,
       "poster": "assets/product-posters/8243.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Finkwiller Fire Station",
@@ -34,7 +36,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20Kirow%20-%20Finkwiller%20Fire%20Station/Finkwiller%20Fire%20Station%20_%20Premium%20FiveM%20MLO%20Showcase%20(4K)%20_%20K%26M%20Studios_1080p%20-%20Trim.mp4",
       "id": 8244,
       "poster": "assets/product-posters/8244.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Vinewood Police Department",
@@ -46,7 +49,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20LODStudios%20-%20Vinewood%20PD/GTA%20V%20MLO%20_%20Vinewood%20Police%20Department_1080p60%20-%20Trim.mp4",
       "id": 8245,
       "poster": "assets/product-posters/8245.jpg",
-      "sourceUrl": "https://lod-studios-webstore.tebex.io/package/6433319"
+      "sourceUrl": "https://lod-studios-webstore.tebex.io/package/6433319",
+      "price": 5
     },
     {
       "name": "Cité Francais Plage Gang Base",
@@ -58,7 +62,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20RedDEV%20-%20Cit%C3%A9%20Plage%20(2%20versions)/%5BMLO%20FiveM%5D%20Gang%20base%20Cit%C3%A9%20Francais%20Plage%20Ghetto%20version%20FiveM%20ready%202025_1080p%20-%20Trim.mp4",
       "id": 8246,
       "poster": "assets/product-posters/8246.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Atmosphere Apartment Complexes + Script",
@@ -70,7 +75,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20TrooperCorentin%20-%20Atmosphere%20Apartment/Atmosphere%20Apartment%20Complexes%20%2B%20Script%20-%20MLO%20(FiveM_GTA5)_1080p%20-%20Trim.mp4",
       "id": 8247,
       "poster": "assets/product-posters/8247.jpg",
-      "sourceUrl": "https://troopercorentin.com/fr/products/atmosphere-apartment-complexes-script-mlo"
+      "sourceUrl": "https://troopercorentin.com/fr/products/atmosphere-apartment-complexes-script-mlo",
+      "price": 5
     },
     {
       "name": "Vinewood Park Residences",
@@ -82,7 +88,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/(MLO)%20TStudio%20-%20Vinewood%20Residence/%5BMLO%5D%20Vinewood%20Park%20Residences%20GTA%20RP%20FiveM_1080p.mp4",
       "id": 8248,
       "poster": "assets/product-posters/8248.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "60+ Lore-Friendly Cars",
@@ -94,7 +101,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/%5BA19-customs%5D%20carspacks/60%2B%20Lore-Friendly%20Cars%20RELEASED%20%E2%80%93%20The%20BIGGEST%20FIVEM%20VEHICLE%20UPDATE!_1080p.mp4",
       "id": 8249,
       "poster": "assets/product-posters/8249.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Vinewood Medical Center",
@@ -106,7 +114,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/%5Bfivema%5D/Vinewood%20Medical%20Center%20_%20Best%20Hospital%20FiveM%20MLO%20Map%20_%20GTA%20V%20RP_1080p%20-%20Trim.mp4",
       "id": 8250,
       "poster": "assets/product-posters/8250.jpg",
-      "sourceUrl": "https://brunxmods.tebex.io/package/7454626"
+      "sourceUrl": "https://brunxmods.tebex.io/package/7454626",
+      "price": 10
     },
     {
       "name": "Sandy Shores Downtown",
@@ -118,7 +127,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/%5Biop%5D/Sandy%20Shores%20Downtown%20_%20%5BFiveM%20Mapping%20-%20MLO%20Interiors%5D_1080p%20-%20Trim.mp4",
       "id": 8251,
       "poster": "assets/product-posters/8251.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 10
     },
     {
       "name": "Secret Bunker Shadow Complex",
@@ -130,7 +140,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/%5Bpatoche%5D/Patoche%20Secret%20Bunker%20%20%20Shadow%20Complex%20%20%20(%20TRAILER%20)%20(%20MAP%20%2B%20SCRIPT%20)%20(%20FIVEM%20)_1080p.mp4",
       "id": 8252,
       "poster": "assets/product-posters/8252.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "21 PvP Maps Pack",
@@ -142,7 +153,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/0X5_21MAP/Fivem%20%20PvP%20Pack%20v1.0%20-%2021%20Maps%20-%20SKF%20STORE%20(1080p%2C%20h264)%20-%20Trim.mp4",
       "id": 8253,
       "poster": "assets/product-posters/8253.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Scooter Rental System",
@@ -154,7 +166,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/9labs_scootererental/FiveM%20_%20Scooter%20rental%20system%20update%20_%20ESX%20QBOX%20QBCORE_1080p60%20-%20Trim.mp4",
       "id": 8254,
       "poster": "assets/product-posters/8254.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Sandy Shores Hospital",
@@ -166,7 +179,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/2121/%5BOLD%5D%20Sandy%20Shores%20Hospital%20%5BFiveM%20MLO%20-%20GTA%20V%20Interior%5D_1080p%20-%20Trim.mp4",
       "id": 8255,
       "poster": "assets/product-posters/8255.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Police Station",
@@ -178,7 +192,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/AeronModding_PoliceStation/FiveM%20Maps%20-%20Police%20Station_1080p%20-%20Trim.mp4",
       "id": 8256,
       "poster": "assets/product-posters/8256.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Davis Police Department",
@@ -190,7 +205,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/artex_davis_station.pack%20(1)/DAVIS%20POLICE%20DEPARTMENT%20-%20GTA%20V%20MLO%20FIVEM_1080p%20(1)%20-%20Trim.mp4",
       "id": 8257,
       "poster": "assets/product-posters/8257.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Vinewood Police Headquarters",
@@ -202,7 +218,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/AshRigs_Vinewood_lspd/Vinewood%20Police%20HQ%20-%20Modular%20-%20Fivem%20MLO_1080p%20-%20Trim.mp4",
       "id": 8258,
       "poster": "assets/product-posters/8258.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Courthouse and Offices",
@@ -214,7 +231,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/brnx_courthouse/Courthouse%20and%20Offices%20_%20Courthouse%20MLO%20Map%20for%20FiveM%20_%20GTA%20V%20RP_1080p60%20-%20Trim.mp4",
       "id": 8259,
       "poster": "assets/product-posters/8259.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Mission Row Police Department",
@@ -226,7 +244,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cfx_bdev_mrpd/%5BFiveM%20Maps%5D%20Mission%20Row%20Police%20Department%20(MRPD)%20MLO%20_%20FiveM%20GTA%205%20Roleplay_1080p%20-%20Trim.mp4",
       "id": 8260,
       "poster": "assets/product-posters/8260.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "South Side Tunershop",
@@ -238,7 +257,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cfx-gomstyling-southsidetunershop/South%20Side%20TUNERSHOP%20_%20MLO%20Interior%20_%20GTA%205%20FiveM%20_%20gom-modeling.com_1080p.mp4",
       "id": 8261,
       "poster": "assets/product-posters/8261.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Fleeca Bank Tower",
@@ -250,7 +270,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cfx-helnius-tower/Fleeca%20Bank%20Tower%20-%20FiveM%20Map_1080p.mp4",
       "id": 8262,
       "poster": "assets/product-posters/8262.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "New City",
@@ -262,7 +283,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cfx-nteam-newcity/NEW%20CITY%20-%2020%20NEW%20BUILDINGS%20%5BFIVEM%20MAP%5D_1080p%20-%20Trim.mp4",
       "id": 8263,
       "poster": "assets/product-posters/8263.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 10
     },
     {
       "name": "New Lake",
@@ -274,7 +296,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cfx-nteam-newlake/NEW%20LAKE%20%5BFiveM%20MLO%20-%20GTA%20V%20Interior%5D_1080p%20-%20Trim.mp4",
       "id": 8264,
       "poster": "assets/product-posters/8264.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "City Hall",
@@ -286,7 +309,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/cityhall/GTA5RP%20-%20Clawles%20Cityhall%20-%20Clawles%20(1080p%2C%20h264)%20-%20Trim.mp4",
       "id": 8265,
       "poster": "assets/product-posters/8265.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Horror Crypt",
@@ -298,7 +322,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/Crypte/GTA%20V%20FiveM%20Halloween%20Mapping%20-%20MLO%20_%20Horror%20Crypt_1080p60.mp4",
       "id": 8266,
       "poster": "assets/product-posters/8266.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Police Vehicle Pack 2.0",
@@ -310,7 +335,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/dc_prime_l/DC%20_%20Cars%20%E2%80%93%20PD%20Pack%202.0%20(25%20Vehicles%20_%205%20Departments)_1080p%20-%20Trim.mp4",
       "id": 8267,
       "poster": "assets/product-posters/8267.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "20 PvP Maps Collection",
@@ -322,7 +348,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/DoItDigital_20_PVP_MAPS/FiveM%20%26%20GTA%20V%20Map%20_%2020%20PvP%20Maps%20(Diverse%20Collection)_1080p60%20-%20Trim.mp4",
       "id": 8268,
       "poster": "assets/product-posters/8268.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Car Dealership",
@@ -334,7 +361,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/DoItDigital_Cardealership/FiveM%20CAR%20DEALERSHIP%20MLO%20_%20Luxury%20Showroom%20with%20Full%20Interior%20%26%20Rooftop%20Display%20Deck_1080p60%20-%20Trim.mp4",
       "id": 8269,
       "poster": "assets/product-posters/8269.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Casino Atlantis Hotel Club",
@@ -346,7 +374,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/energy_atlantiscasino/%5BMLO%5D%20Casino%20Atlantis%20Hotel%20Club%20-%20GTA%205%20FiveM%20%5BAVAILABLE%20NOW%5D_1080p%20-%20Trim.mp4",
       "id": 8270,
       "poster": "assets/product-posters/8270.jpg",
-      "sourceUrl": "https://energy-shop-fivem.tebex.io/package/6804982"
+      "sourceUrl": "https://energy-shop-fivem.tebex.io/package/6804982",
+      "price": 5
     },
     {
       "name": "Over Speed Mechanic",
@@ -358,7 +387,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/energy_overspeed/%5BMLO%5D%20OverSpeed%20Mechanic_Dealership%20-%20GTA%205%20FiveM%20%5BAVAILABLE%20NOW%5D_1080p%20-%20Trim.mp4",
       "id": 8271,
       "poster": "assets/product-posters/8271.jpg",
-      "sourceUrl": "https://energy-shop-fivem.tebex.io/package/5990712"
+      "sourceUrl": "https://energy-shop-fivem.tebex.io/package/5990712",
+      "price": 5
     },
     {
       "name": "Rockford Medical Center",
@@ -370,7 +400,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/energy_rockfordhospital/%5BMLO%5D%20Rockford%20Hills%20Medical%20Center%20-%20Mechanic%20GTA%205%20FiveM%20%5BAVAILABLE%20NOW%5D_1080p%20-%20Trim.mp4",
       "id": 8272,
       "poster": "assets/product-posters/8272.jpg",
-      "sourceUrl": "https://energy-shop-fivem.tebex.io/package/6516121"
+      "sourceUrl": "https://energy-shop-fivem.tebex.io/package/6516121",
+      "price": 5
     },
     {
       "name": "Helicopter Camera",
@@ -382,7 +413,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/fast-helicam/FiveM%20-%20Helicopter%20Camera%20_%20Fast%20Scripts_1080p%20-%20Trim.mp4",
       "id": 8273,
       "poster": "assets/product-posters/8273.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "New Pillbox Hill Hospital",
@@ -394,7 +426,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/fiv3devs_pillbox/%5BMLO%5D%20New%20Pillbox%20Hill%20Hospital%20-%20Fiv3Devs%20GTA%205%20FiveM%20%5BAVAILABLE%20NOW%5D_1080p60.mp4",
       "id": 8274,
       "poster": "assets/product-posters/8274.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Casino Atlantis Club",
@@ -406,7 +439,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/gabz_pillbox_hospital-nox/GTA%20V%20Interior_%20Pillbox%20Hospital%20V2%20_%20NEW%20UPDATE_1080p.mp4",
       "id": 8275,
       "poster": "assets/product-posters/8275.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Gazna City",
@@ -418,7 +452,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/GaznaCity/FiveM%20Map%20_%20War%20Torn%20Arabian%20City!%20%20Gazna%20City%20_1080p60.mp4",
       "id": 8276,
       "poster": "assets/product-posters/8276.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Full Pause Menu + 3D Map with Minimap + Setting Menu",
@@ -430,7 +465,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/gta%206/YTSave.to_YouTube_Media__tvVDHwIoKY_GTA-VI-Pause-Menu-3D-Map-for-FiveM-Best-All-in-One-Script_001_1440p%20-%20Trim.mp4",
       "id": 8277,
       "poster": "assets/product-posters/8277.jpg",
-      "sourceUrl": "https://forum.cfx.re/t/free-full-pause-menu-3d-map-with-minimap-setting-menu/5439755"
+      "sourceUrl": "https://forum.cfx.re/t/free-full-pause-menu-3d-map-with-minimap-setting-menu/5439755",
+      "price": 5
     },
     {
       "name": "Santos Tuners",
@@ -442,7 +478,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/hane_santos_tuners/FiveM%20Map%20_%20Santos%20Tuners%20Teaser%20_%20%2530%20Black%20Friday%20Sale_1080p60.mp4",
       "id": 8278,
       "poster": "assets/product-posters/8278.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Radioactive Zone",
@@ -454,7 +491,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/Hate%20Development%20-%20Radioactive%20Zone/Fivem%20Radioactive%20Zone%20Map%20_%20Hate%20Development_1080p60%20(1).mp4",
       "id": 8279,
       "poster": "assets/product-posters/8279.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Scooter",
@@ -466,7 +504,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/int-alta-policestation/Alta%20Police%20Department%20-%20FiveM%20MLO_1080p%20-%20Trim.mp4",
       "id": 8280,
       "poster": "assets/product-posters/8280.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Scooter",
@@ -478,7 +517,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/loop-scoot/nox0.mp4",
       "id": 8281,
       "poster": "assets/product-posters/8281.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Fisherman’s Shop",
@@ -490,7 +530,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/madissu_fishingshop01/FISHERMAN%60S%20SHOP%20_%20FIVEM%20MLO%20TEBEX_1080p60%20-%20Trim.mp4",
       "id": 8282,
       "poster": "assets/product-posters/8282.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Bolingbroke Prison",
@@ -502,7 +543,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/map/Bolingbroke%20Prison%20%5BFiveM%20MLO%20-%20GTA%20V%20Interior%5D_1080p.mp4",
       "id": 8283,
       "poster": "assets/product-posters/8283.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "City Hall",
@@ -514,7 +556,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/molo_cityhall/FiveM%20Maps%20-%20Cityhall_1080p.mp4",
       "id": 8284,
       "poster": "assets/product-posters/8284.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Mission Row Police Department",
@@ -526,7 +569,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/NOX0010/%5BMLO%5D%20Mission%20Row%20Police%20Department%20_%20GTA%205%2C%20FiveM%20Interior_1080p%20-%20Trim.mp4",
       "id": 8285,
       "poster": "assets/product-posters/8285.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "CC Mechanic, Vehicle Inspection and Car Wash",
@@ -538,7 +582,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/nteam-mechanic/CC%20Mechanic%20_%20Vehicle%20Inspection%20_%20Car%20Wash%20%5BFiveM%20MLO%20-%20GTA%20V%20Interior%5D_1080p.mp4",
       "id": 8286,
       "poster": "assets/product-posters/8286.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Legendary Motorsport",
@@ -550,7 +595,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/opoo/%5BMLO%5D%20Paleto%20Car%20Dealer%20V1%20FiveM%20GTA%205%20RP%20Interior_1080p.mp4",
       "id": 8287,
       "poster": "assets/product-posters/8287.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Mission Row Police Department",
@@ -562,7 +608,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/Prompt_Mrpd%2BScripts/vidssave.com%20MRPD%20Trailer%20_%20%5BFiveM%20MLO%20-%20GTA%20V%20Interior%5D%20720P.mp4",
       "id": 8288,
       "poster": "assets/product-posters/8288.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Driveline Garage",
@@ -574,7 +621,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/tc-driveline/Driveline%20Garage%20-%20Mechanic%20-%20MLO%20-%20(GTA5_FiveM)_1080p%20-%20Trim.mp4",
       "id": 8289,
       "poster": "assets/product-posters/8289.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Alamo Island",
@@ -586,7 +634,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/tstudio_alamo_island/%5BMLO%5D%20Alamo%20Island%20FiveM%20GTA%205%20RP%20Exterior_Interior_1080p.mp4",
       "id": 8290,
       "poster": "assets/product-posters/8290.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Mission Row Police Department",
@@ -598,7 +647,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/tstudio_mrpd/%5BMLO%5D%20Mission%20Row%20Police%20Department%20Teaser%20FiveM%20GTA%205%20RP%20Interior_1080p%20-%20Trim.mp4",
       "id": 8291,
       "poster": "assets/product-posters/8291.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     },
     {
       "name": "Legendary Motorsport Dealership",
@@ -610,7 +660,8 @@
       "url": "https://media.githubusercontent.com/media/yytmkg-design/nox-cfw/main/product-videos/vertexgroup_legendary_motorsport/%5BFIVEM%5D%5BMLO%5D%20_%20Legendary%20Motorsport_1080p%20-%20Trim.mp4",
       "id": 8292,
       "poster": "assets/product-posters/8292.jpg",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "price": 5
     }
   ]
 }
