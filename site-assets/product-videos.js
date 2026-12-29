@@ -21,7 +21,7 @@ async function renderProductVideos(){
     const items=catalog.products.filter(item=>item.category===category);
     if(videoCount)videoCount.textContent=words.count(items.length);
     for(const item of items){
-      const card=document.createElement('article');card.className='file-product catalog-product video-product-card';card.id=`product-${item.id}`;
+      const card=document.createElement('article');card.className='file-product catalog-product video-product-card';card.id=`product-${item.id}`;card.dataset.productId=String(item.id);
       const media=document.createElement('div');media.className='catalog-video-wrap';
       const video=document.createElement('video');video.controls=true;video.preload='metadata';video.playsInline=true;video.poster=item.poster;video.setAttribute('aria-label',item.name);
       const source=document.createElement('source');source.src=item.url;source.type='video/mp4';video.append(source);
@@ -35,7 +35,7 @@ async function renderProductVideos(){
       const type=document.createElement('span');type.className='file-extension';type.textContent=category.toUpperCase();heading.append(type);
       const title=document.createElement('h3');title.dir='auto';title.textContent=item.name;
       const bottom=document.createElement('div');bottom.className='file-product-bottom';
-      const price=document.createElement('div');price.className='file-price';const prices=Array.isArray(item.price)?item.price:[item.price];prices.forEach((value,index)=>{if(index){const separator=document.createElement('span');separator.className='file-price-separator';separator.textContent='/';price.append(separator);}const amount=document.createElement('b');amount.textContent=`$${value}`;const currency=document.createElement('span');currency.textContent='USD';price.append(amount,currency);});
+      const price=document.createElement('div');price.className='file-price';const liveCatalog=window.noxLiveCatalog||{};const livePrice=liveCatalog[String(item.id)]?.price;const prices=Array.isArray(livePrice??item.price)?(livePrice??item.price):[livePrice??item.price];prices.forEach((value,index)=>{if(index){const separator=document.createElement('span');separator.className='file-price-separator';separator.textContent='/';price.append(separator);}const amount=document.createElement('b');amount.textContent=`$${value}`;const currency=document.createElement('span');currency.textContent='USD';price.append(amount,currency);});
       const order=document.createElement('a');order.className='file-order';order.href='https://discord.com/channels/1541287033337675826';order.target='_blank';order.rel='noopener';order.textContent=words.order;bottom.append(price,order);
       heading.prepend(id);heading.append(release);body.append(heading,title,bottom);card.append(media,body);videoContainer.append(card);
     }
@@ -43,3 +43,5 @@ async function renderProductVideos(){
 }
 renderProductVideos();
 document.querySelector('#language')?.addEventListener('change',renderProductVideos);
+
+(async()=>{try{const r=await fetch('/api/catalog');if(!r.ok)return;const d=await r.json();window.noxLiveCatalog=Object.fromEntries((d.products||[]).map(p=>[String(p.id),p]));for(const card of document.querySelectorAll('[data-product-id]')){const p=window.noxLiveCatalog[card.dataset.productId];const price=card.querySelector('.file-price b');if(p&&price)price.textContent='$'+p.price;}}catch{}})();
