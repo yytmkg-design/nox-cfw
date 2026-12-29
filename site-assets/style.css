@@ -57,7 +57,7 @@ body{background:#090e0d url('assets/nox-atmosphere.svg') center top/cover fixed 
 
 .police-preview img{aspect-ratio:auto;object-fit:contain;height:auto}.police-video-link{display:inline-flex;align-items:center;margin-top:17px;padding:8px 12px;border:1px solid #a7d88b30;border-radius:5px;color:#bdd9a7;font-size:11px;background:#a7d88b07}.police-video-link:hover{background:#a7d88b14}
 
-.cars60-product h3{text-align:right}.cars60-product .product-video{aspect-ratio:16/9}
+
 
 .category-breadcrumb{display:flex;gap:12px;align-items:center;padding:27px 0 0;font-size:11px;color:#8eaa7f}.category-breadcrumb a{color:#c4d9b7}.category-breadcrumb+section{padding-top:25px}.category-breadcrumb~.files-section,.category-breadcrumb~.cars-section{min-height:65vh;padding-bottom:55px}
 

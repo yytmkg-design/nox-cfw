@@ -4,8 +4,6 @@ const staticProducts=[
   {id:8293,name:'Emergency Services Vehicle Pack',category:'cars',page:'cars.html'},
   {id:8294,name:'VIP Vehicle Pack',category:'cars',page:'cars.html'},
   {id:8295,name:'Police Vehicle Pack',category:'cars',page:'cars.html'},
-  {id:8296,name:'Cars 60',category:'cars',page:'cars.html'},
-  {id:8297,name:'Vehicle Pack',category:'cars',page:'cars.html'},
   {id:8298,name:'RT Resource Files',category:'files',page:'files.html'},
   {id:8299,name:'MT Resource Files',category:'files',page:'files.html'},
 ];
