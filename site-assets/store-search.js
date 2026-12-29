@@ -8,8 +8,6 @@ const staticProducts=[
   {id:8297,name:'Vehicle Pack',category:'cars',page:'cars.html'},
   {id:8298,name:'RT Resource Files',category:'files',page:'files.html'},
   {id:8299,name:'MT Resource Files',category:'files',page:'files.html'},
-  {id:8300,name:'FiveM Hack',category:'files',page:'files.html'},
-  {id:8301,name:'PvP Maps 20',category:'pvp',page:'pvp.html'}
 ];
 const getSearchLanguage=()=>document.querySelector('#language')?.value||'ar';
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
