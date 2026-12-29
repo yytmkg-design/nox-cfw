@@ -154,10 +154,7 @@
       "id": 8253,
       "poster": "assets/product-posters/8253.jpg",
       "sourceUrl": null,
-      "price": [
-        20,
-        15
-      ]
+      "price": 20
     },
     {
       "name": "Scooter Rental System",
@@ -352,7 +349,7 @@
       "id": 8268,
       "poster": "assets/product-posters/8268.jpg",
       "sourceUrl": null,
-      "price": 5
+      "price": 15
     },
     {
       "name": "Car Dealership",
