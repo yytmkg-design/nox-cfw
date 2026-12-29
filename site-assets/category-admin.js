@@ -7,7 +7,7 @@
   const id=String(card.dataset.productId||'');if(!id||card.querySelector('.nox-card-admin'))return;
   const product=catalog.find(p=>String(p.id)===id);if(!product)return;
   const panel=document.createElement('div');panel.className='nox-card-admin';
-  const create=document.createElement('button');create.type='button';create.textContent='إنشاء رابط تحميل للعميل';
+  const create=document.createElement('button');create.type='button';create.textContent='إنشاء رابط تحميل للعميل';create.disabled=!product.hasDownload;
   const status=safe('small',product.hasDownload?'الملف مرفوع وجاهز لإنشاء رابط':'لم يتم رفع ملف لهذا المنتج بعد');
   const result=document.createElement('input');result.readOnly=true;result.placeholder='سيظهر رابط العميل هنا';result.hidden=true;
   const copy=document.createElement('button');copy.type='button';copy.textContent='نسخ الرابط';copy.hidden=true;
