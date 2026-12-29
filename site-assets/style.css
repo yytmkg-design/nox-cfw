@@ -92,3 +92,12 @@ header{flex-wrap:wrap}.store-search{position:relative;order:5;flex:0 0 440px;wid
 @media(max-width:900px){header{gap:12px}.store-search{flex:0 0 min(100%,440px);width:min(100%,440px);margin:4px auto 0 0}}@media(max-width:650px){.store-search{flex:0 0 100%;width:100%;margin:0 auto 0 0}.store-search input{height:40px}.store-search-result{align-items:flex-start;flex-direction:column;gap:3px}}
 
 .file-product-heading .product-id{order:0}.file-product-heading .file-extension{order:1}.file-product-heading .file-release{order:2}html[dir=rtl] .store-search input{text-align:right;direction:rtl;padding:8px 42px 8px 14px}html[dir=rtl] .store-search-label{left:auto;right:13px}
+
+/* NOX product administration */
+.catalog-manager{margin-top:24px;padding-top:18px;border-top:1px solid var(--line,#28352c);display:grid;gap:12px}
+.catalog-manager h3{margin:0 0 4px;font-size:1.05rem}
+.catalog-manager .field{display:grid;gap:7px}
+.catalog-manager input,.catalog-manager select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line,#354238);border-radius:9px;background:var(--panel,#101811);color:inherit;font:inherit}
+.catalog-manager .actions{display:flex;flex-wrap:wrap;gap:9px}
+#catalogFeedback{min-height:1.5em;color:var(--muted,#a5b2a7);overflow-wrap:anywhere}
+#catalogGenerated{direction:ltr;text-align:left}
