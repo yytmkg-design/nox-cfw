@@ -101,3 +101,7 @@ header{flex-wrap:wrap}.store-search{position:relative;order:5;flex:0 1 300px;wid
 .catalog-manager .actions{display:flex;flex-wrap:wrap;gap:9px}
 #catalogFeedback{min-height:1.5em;color:var(--muted,#a5b2a7);overflow-wrap:anywhere}
 #catalogGenerated{direction:ltr;text-align:left}
+
+/* Keep the store search centered below the navigation instead of pushed to the left. */
+header>.store-search{grid-column:1/-1;grid-row:3;justify-self:center;order:initial;margin:0 auto 14px!important;width:min(100%,270px);flex:0 1 270px}
+@media(max-width:650px){header>.store-search{grid-row:3;width:min(100%,260px);flex-basis:260px;margin:0 auto 12px!important}}
