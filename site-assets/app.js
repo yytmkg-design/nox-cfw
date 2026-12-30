@@ -85,18 +85,24 @@ async function loadFeaturedCatalog(){
   if(!response.ok)throw Error('Catalog unavailable');
   const catalog=await response.json();
   const products=catalog.products||[];
-  // Pick three different maps at random on every page load.
-  const maps=products.filter(product=>product.category==='maps');
-  const shuffled=[...maps];
-  for(let i=shuffled.length-1;i>0;i--){
+  // Choose three random products across all five store sections on every page load.
+  const fileProducts=[
+   {name:'ملفات ريسبكت كاملة',en:'Complete Respect files',price:25,image:'assets/previews/RT/0.jpg',page:'files.html',type:'FILES',id:'file-rt'},
+   {name:'ملفات MT كاملة',en:'Complete MT files',price:15,image:'assets/previews/MT/0.jpg',page:'files.html',type:'FILES',id:'file-mt'},
+   {name:'Respect Arena Files',en:'Respect Arena Files',price:15,image:'assets/previews/Respect-Arena/0.jpg',page:'files.html',type:'FILES',id:'file-respect-arena'}
+  ];
+  const allProducts=[
+   ...products.filter(product=>['maps','cars','scripts','pvp'].includes(product.category)).map(product=>({
+    name:product.name,en:product.name,price:product.price??5,image:product.poster||'assets/logo.webp',
+    page:product.category+'.html',type:product.category.toUpperCase(),id:product.id
+   })),
+   ...fileProducts
+  ];
+  for(let i=allProducts.length-1;i>0;i--){
    const j=Math.floor(Math.random()*(i+1));
-   [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+   [allProducts[i],allProducts[j]]=[allProducts[j],allProducts[i]];
   }
-  const latest=shuffled.slice(0,3);
-  featuredSelection=[...featuredCatalog,...latest.map(product=>({
-   name:product.name,en:product.name,price:product.price??5,image:product.poster||'assets/logo.webp',
-   page:(product.category||'cars')+'.html',type:String(product.category||'cars').toUpperCase(),id:product.id
-  }))];
+  featuredSelection=[...featuredCatalog,...allProducts.slice(0,3)];
  }catch(error){featuredSelection=[...featuredCatalog];}
  renderFeatured();
 }
