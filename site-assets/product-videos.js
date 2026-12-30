@@ -49,5 +49,16 @@ async function renderProductVideos(){
 renderProductVideos();
 document.querySelector('#language')?.addEventListener('change',renderProductVideos);
 
-(async()=>{try{const r=await fetch('/api/catalog',{cache:'no-store'});if(!r.ok)return;const d=await r.json();window.noxLiveCatalog=Object.fromEntries((d.products||[]).map(p=>[String(p.id),p]));for(const card of document.querySelectorAll('[data-product-id]')){const p=window.noxLiveCatalog[card.dataset.productId];const price=card.querySelector('.file-price b');if(p&&price)price.textContent='}}catch{}})();
-+p.price;}}catch{}})();
+(async()=>{
+ try{
+  const response=await fetch('/api/catalog',{cache:'no-store'});
+  if(!response.ok)return;
+  const data=await response.json();
+  window.noxLiveCatalog=Object.fromEntries((data.products||[]).map(product=>[String(product.id),product]));
+  for(const card of document.querySelectorAll('[data-product-id]')){
+   const product=window.noxLiveCatalog[card.dataset.productId];
+   const price=card.querySelector('.file-price b');
+   if(product&&price)price.textContent='$'+product.price;
+  }
+ }catch(error){console.warn('NOX live catalog prices unavailable',error);}
+})();
