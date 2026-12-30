@@ -138,3 +138,28 @@ header>.store-search .store-search-label{font-size:21px}
  header>.store-search{width:min(100%,300px);flex-basis:300px;margin:0 auto 9px!important}
  header>.store-search input{height:39px;font-size:12px}
 }
+
+
+/* Compact store search integrated into the navigation, not a large standalone header row. */
+header>.store-search{grid-column:auto;grid-row:auto;order:initial}
+header>.header-lower{display:flex;align-items:center;gap:18px;flex-wrap:nowrap}
+.header-lower nav{display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.25vw,18px);flex:1;min-width:0;white-space:nowrap}
+.header-lower>.store-search{position:relative;flex:0 0 190px;width:190px;max-width:190px;margin:0!important;z-index:90}
+.header-lower>.store-search input{height:36px;padding:6px 12px 6px 35px;font-size:11px;border-radius:18px;background:#0d1710;border-color:#344a34}
+.header-lower>.store-search .store-search-label{font-size:19px;left:11px}
+.header-lower .discord-members{flex:0 0 auto}
+html[dir=rtl] .header-lower>.store-search input{padding:6px 35px 6px 12px}
+html[dir=rtl] .header-lower>.store-search .store-search-label{left:auto;right:11px}
+@media(max-width:1000px){
+ header>.store-search{grid-column:auto;grid-row:auto}
+ header>.header-lower{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:8px 0 12px}
+ .header-lower nav{display:none}
+ .header-lower>.store-search{order:0;flex:0 1 230px;width:230px;max-width:230px;margin:0!important}
+ .header-lower .discord-members{order:1}
+}
+@media(max-width:650px){
+ header>.header-lower{gap:8px}
+ .header-lower>.store-search{flex-basis:210px;width:210px;max-width:210px}
+ .header-lower>.store-search input{height:34px;font-size:11px}
+ .header-lower .discord-members{font-size:10px}
+}
