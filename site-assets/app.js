@@ -28,7 +28,7 @@ function ruleLinks(){const names={ar:'القوانين الرسمية',en:'Offic
 const accountWords={ar:['تسجيل الدخول بديسكورد','تسجيل الخروج','تسجيل الدخول يحتاج إعداد تطبيق ديسكورد في ملف .env.'],en:['Sign in with Discord','Sign out','Configure the Discord application in .env to enable sign-in.'],fr:['Connexion Discord','Déconnexion','Configurez l’application Discord dans .env.'],tr:['Discord ile giriş','Çıkış','Discord uygulamasını .env dosyasında yapılandırın.']};
 let accountState=null;
 function renderAccount(){const text=accountWords[lang];$('#accountLogin').textContent=text[0];$('#accountLogout').textContent=text[1];if(!accountState)return;$('#adminButton').hidden=!accountState.admin;$('#footerAdmin').hidden=!accountState.admin;$('#accountLogin').hidden=Boolean(accountState.user);$('#accountProfile').hidden=!accountState.user;$('#accountAvatar').src=accountState.avatar||'assets/logo.webp';$('#avatarButton').title=accountState.user||'';$('#accountMenuName').textContent=accountState.user||'';const badge=$('#accountRole');badge.hidden=!accountState.role;badge.textContent=accountState.role?.name||'';badge.classList.remove('is-admin');badge.style.color=accountState.role?.color||'';badge.style.borderColor=accountState.role?.color||'';}
-async function refreshAccount(){try{accountState=await api('/api/me');renderAccount();}catch{}}
+async function refreshAccount(){try{accountState=await api('/api/me');window.noxAccountState=accountState;renderAccount();document.dispatchEvent(new Event('nox:account-ready'));}catch{window.noxAccountState=null;}}
 $('#accountLogin').onclick=()=>{if(accountState?.discord)location.href='/auth/discord';else{alert(accountWords[lang][2]);}};
 $('#accountLogout').onclick=async()=>{try{await api('/api/logout','POST');location.replace('/login');return;await refreshAccount();if($('#adminDialog').open)await admin();}catch{alert(messages[lang].error);}};
 $('#language').addEventListener('change',renderAccount);refreshAccount();
@@ -84,7 +84,7 @@ async function loadFeaturedCatalog(){
   const response=await fetch('/product-videos.json',{cache:'no-cache'});
   if(!response.ok)throw Error('Catalog unavailable');
   const catalog=await response.json();
-  const latest=(catalog.products||[]).slice().sort((a,b)=>Number(b.id||0)-Number(a.id||0)).slice(0,5).map(product=>({
+  const latest=(catalog.products||[]).slice().sort((a,b)=>Number(b.id||0)-Number(a.id||0)).slice(0,3).map(product=>({
    name:product.name,en:product.name,price:product.price??5,image:product.poster||'assets/logo.webp',
    page:(product.category||'cars')+'.html',type:String(product.category||'cars').toUpperCase(),id:product.id
   }));
