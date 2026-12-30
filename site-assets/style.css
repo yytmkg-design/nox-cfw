@@ -163,3 +163,58 @@ html[dir=rtl] .header-lower>.store-search .store-search-label{left:auto;right:11
  .header-lower>.store-search input{height:34px;font-size:11px}
  .header-lower .discord-members{font-size:10px}
 }
+
+
+/* Restore a clean, balanced Discord stats block beside the navigation. */
+@media(min-width:1001px){
+ header>.header-lower{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto 190px;
+  align-items:center;
+  column-gap:22px;
+  direction:rtl;
+  padding:10px 0 12px;
+ }
+ .header-lower nav{grid-column:1;display:flex;justify-content:flex-start;gap:clamp(8px,1vw,15px);min-width:0}
+ .header-lower .discord-members{
+  grid-column:2;
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-width:185px;
+  padding:7px 13px;
+  margin:0!important;
+  border:1px solid #a9c48d24;
+  border-radius:9px;
+  background:#111b17;
+  white-space:nowrap;
+ }
+ .header-lower .discord-members>svg{width:20px;height:20px}
+ .header-lower .discord-members>div{display:grid;line-height:1.25}
+ .header-lower .discord-members strong{font-size:14px}
+ .header-lower .discord-members [data-members-label]{font-size:8px}
+ .header-lower .members-online{display:flex!important;font-size:9px;margin:0 0 0 4px!important}
+ .header-lower>.store-search{grid-column:3;width:190px;max-width:190px;flex:none}
+}
+@media(max-width:1000px){
+ header>.header-lower{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+ .header-lower .discord-members{
+  order:1;width:auto;min-width:175px;justify-content:center;
+  padding:7px 12px;margin:0!important;border:1px solid #a9c48d24;
+  border-radius:9px;background:#111b17;white-space:nowrap;
+ }
+ .header-lower .discord-members>div{display:grid;line-height:1.25}
+ .header-lower .discord-members strong{font-size:13px}
+ .header-lower .discord-members>svg{width:19px;height:19px}
+ .header-lower .members-online{display:flex!important;font-size:9px;margin:0 0 0 5px!important}
+ .header-lower>.store-search{order:0}
+}
+@media(max-width:650px){
+ header>.header-lower{gap:9px;padding:8px 0 11px}
+ .header-lower .discord-members{width:auto;min-width:160px;padding:6px 9px}
+ .header-lower .discord-members strong{font-size:12px}
+ .header-lower .discord-members [data-members-label]{font-size:7px}
+ .header-lower .discord-members>svg{width:17px;height:17px}
+ .header-lower .members-online{font-size:8px}
+}
