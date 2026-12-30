@@ -12,7 +12,7 @@ const staticProducts=[
 ];
 const getSearchLanguage=()=>document.querySelector('#language')?.value||'ar';
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const searchWords={ar:{placeholder:'ابحث عن ماب أو سيارة أو ملف…',empty:'لا توجد منتجات مطابقة',all:'المنتجات'},en:{placeholder:'Search maps, cars or files…',empty:'No matching products',all:'Products'},fr:{placeholder:'Rechercher une map, voiture ou fichier…',empty:'Aucun produit correspondant',all:'Produits'},tr:{placeholder:'Harita, araç veya dosya ara…',empty:'Eşleşen ürün yok',all:'Ürünler'}};
+const searchWords={ar:{placeholder:'ابحث عن منتج أو قسم…',empty:'لا توجد منتجات مطابقة',all:'المنتجات'},en:{placeholder:'Search products or categories…',empty:'No matching products',all:'Products'},fr:{placeholder:'Rechercher un produit ou une catégorie…',empty:'Aucun produit correspondant',all:'Produits'},tr:{placeholder:'Ürün veya kategori ara…',empty:'Eşleşen ürün yok',all:'Ürünler'}};
 const header=document.querySelector('header');
 if(header){
   const box=document.createElement('div');box.className='store-search';box.innerHTML='<label class="store-search-label" for="storeSearchInput">⌕</label><input id="storeSearchInput" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="storeSearchResults"><div id="storeSearchResults" class="store-search-results" role="listbox" hidden></div>';
