@@ -15,7 +15,7 @@ async function renderProductVideos(){
   if(pageTitle)pageTitle.textContent=words.titles[category]||category.toUpperCase();
   videoContainer.querySelectorAll('.video-product-card').forEach(card=>card.remove());
   try{
-    const response=await fetch('product-videos.json');
+    const response=await fetch('product-videos.json',{cache:'force-cache'});
     if(!response.ok)throw Error();
     const catalog=await response.json();
     const items=catalog.products.filter(item=>item.category===category);
@@ -23,8 +23,12 @@ async function renderProductVideos(){
     for(const item of items){
       const card=document.createElement('article');card.className='file-product catalog-product video-product-card';card.id=`product-${item.id}`;card.dataset.productId=String(item.id);
       const media=document.createElement('div');media.className='catalog-video-wrap';
-      const video=document.createElement('video');video.controls=true;video.preload='none';video.playsInline=true;video.poster=item.poster;video.setAttribute('aria-label',item.name);
-      const source=document.createElement('source');source.dataset.src=item.url;source.type='video/mp4';video.append(source);\n      const loadVideo=()=>{if(!source.src){source.src=source.dataset.src;video.load();}};\n      video.addEventListener('play',loadVideo,{once:true});\n      if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loadVideo();observer.disconnect();}},{rootMargin:'450px'});observer.observe(video);}else{video.addEventListener('click',loadVideo,{once:true});}
+      const video=document.createElement('video');video.controls=true;video.preload='none';video.playsInline=true;video.setAttribute('aria-label',item.name);
+      const source=document.createElement('source');source.dataset.src=item.url;source.type='video/mp4';video.append(source);
+      const loadPoster=()=>{if(!video.poster&&item.poster)video.poster=item.poster;};
+      const loadVideo=()=>{loadPoster();if(!source.src){source.src=source.dataset.src;video.load();}};
+      video.addEventListener('play',loadVideo,{once:true});
+      if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loadPoster();observer.disconnect();}},{rootMargin:'300px'});observer.observe(video);}else{loadPoster();}
       const failure=document.createElement('p');failure.className='catalog-video-error';failure.hidden=true;
       const direct=document.createElement('a');direct.href=item.url;direct.target='_blank';direct.rel='noopener';direct.textContent=words.error;
       failure.append(direct);video.addEventListener('error',()=>{failure.hidden=false;});media.append(video,failure);
