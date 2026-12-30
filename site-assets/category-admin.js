@@ -18,6 +18,6 @@
   logButton.onclick=async()=>{logButton.disabled=true;try{const d=await api('/api/download-logs?productId='+encodeURIComponent(id));logList.replaceChildren();if(!d.logs.length)logList.append(safe('li','لا توجد تحميلات مسجلة لهذا المنتج.'));for(const item of d.logs){const when=new Date(item.downloadedAt).toLocaleString('ar');logList.append(safe('li',item.user+' — '+when));}logList.hidden=!logList.hidden;logButton.textContent=logList.hidden?'عرض سجل التحميلات':'إخفاء سجل التحميلات';}catch(e){status.textContent=e.message;}finally{logButton.disabled=false;}};
   panel.append(create,status,result,copy,logButton,logList);const body=card.querySelector('.file-product-body');if(body)body.append(panel);else card.append(panel);cards.set(id,card);
  }
- async function init(){try{const me=await api('/api/me');if(!me.admin)return;const data=await api('/api/catalog/manage');catalog=data.products||[];document.querySelectorAll('[data-product-id]').forEach(addCard);const root=document.querySelector('[data-product-category]')||document.querySelector('main');if(root)new MutationObserver(()=>root.querySelectorAll('[data-product-id]').forEach(addCard)).observe(root,{childList:true,subtree:true});}catch{}}
- init();
+ async function init(){try{if(!window.noxAccountState?.admin)return;const data=await api('/api/catalog/manage');catalog=data.products||[];document.querySelectorAll('[data-product-id]').forEach(addCard);const root=document.querySelector('[data-product-category]')||document.querySelector('main');if(root)new MutationObserver(()=>root.querySelectorAll('[data-product-id]').forEach(addCard)).observe(root,{childList:true,subtree:true});}catch{}}
+ document.addEventListener('nox:account-ready',init);if(window.noxAccountState)init();
 })();
