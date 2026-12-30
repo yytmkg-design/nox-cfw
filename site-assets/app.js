@@ -85,11 +85,14 @@ async function loadFeaturedCatalog(){
   if(!response.ok)throw Error('Catalog unavailable');
   const catalog=await response.json();
   const products=catalog.products||[];
-  const categories=['maps','cars','scripts','pvp'];
-  const latest=categories.flatMap(category=>products
-   .filter(product=>product.category===category)
-   .sort((a,b)=>Number(b.id||0)-Number(a.id||0))
-   .slice(0,2)).slice(0,3);
+  // Pick three different maps at random on every page load.
+  const maps=products.filter(product=>product.category==='maps');
+  const shuffled=[...maps];
+  for(let i=shuffled.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  const latest=shuffled.slice(0,3);
   featuredSelection=[...featuredCatalog,...latest.map(product=>({
    name:product.name,en:product.name,price:product.price??5,image:product.poster||'assets/logo.webp',
    page:(product.category||'cars')+'.html',type:String(product.category||'cars').toUpperCase(),id:product.id
