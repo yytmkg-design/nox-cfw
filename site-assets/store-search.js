@@ -12,11 +12,12 @@ const staticProducts=[
 ];
 const getSearchLanguage=()=>document.querySelector('#language')?.value||'ar';
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const searchWords={ar:{placeholder:'ابحث عن منتج أو قسم…',empty:'لا توجد منتجات مطابقة',all:'المنتجات'},en:{placeholder:'Search products or categories…',empty:'No matching products',all:'Products'},fr:{placeholder:'Rechercher un produit ou une catégorie…',empty:'Aucun produit correspondant',all:'Produits'},tr:{placeholder:'Ürün veya kategori ara…',empty:'Eşleşen ürün yok',all:'Ürünler'}};
+const searchWords={ar:{placeholder:'ابحث في المتجر…',empty:'لا توجد منتجات مطابقة',all:'المنتجات'},en:{placeholder:'Search store…',empty:'No matching products',all:'Products'},fr:{placeholder:'Rechercher…',empty:'Aucun produit correspondant',all:'Produits'},tr:{placeholder:'Mağazada ara…',empty:'Eşleşen ürün yok',all:'Ürünler'}};
 const header=document.querySelector('header');
 if(header){
+  const searchHost=header.querySelector('.header-lower')||header;
   const box=document.createElement('div');box.className='store-search';box.innerHTML='<label class="store-search-label" for="storeSearchInput">⌕</label><input id="storeSearchInput" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="storeSearchResults"><div id="storeSearchResults" class="store-search-results" role="listbox" hidden></div>';
-  header.append(box);
+  searchHost.append(box);
   const input=box.querySelector('input'), results=box.querySelector('[role=listbox]');
   const words=()=>searchWords[getSearchLanguage()]||searchWords.ar;
   function addId(card,id){let heading=card.querySelector('.file-product-heading');if(!heading){heading=document.createElement('div');heading.className='file-product-heading';card.querySelector('.file-product-body')?.prepend(heading);}const badge=document.createElement('span');badge.className='product-id';badge.textContent=`#${id}`;badge.setAttribute('aria-label',`Product ID ${id}`);heading.prepend(badge);}
