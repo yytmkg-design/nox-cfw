@@ -41,18 +41,41 @@
     while(true){
      const i=next++;if(i>=init.urls.length)return;
      const part=init.urls[i],chunk=file.slice((part.partNumber-1)*init.partSize,Math.min(file.size,part.partNumber*init.partSize));
-     let etag,lastError;
+     let etag,lastError,partLoaded=0;
      for(let attempt=1;attempt<=4;attempt++){
       try{
-       const response=await fetch(part.url,{method:'PUT',body:chunk});
-       if(!response.ok)throw Error('R2 HTTP '+response.status);
-       etag=response.headers.get('ETag');
-       if(!etag)throw Error('لم يصل ETag من Cloudflare R2؛ تحقق من CORS وExpose-Headers: ETag');
+       partLoaded=0;
+       etag=await new Promise((resolve,reject)=>{
+        const xhr=new XMLHttpRequest();
+        xhr.open('PUT',part.url,true);
+        xhr.upload.onprogress=event=>{
+         if(!event.lengthComputable)return;
+         const loaded=Math.min(chunk.size,event.loaded);
+         done+=loaded-partLoaded;partLoaded=loaded;
+         const percent=Math.min(99,Math.floor(done/file.size*100));
+         progress.value=percent;progressText.textContent=percent+'%';
+        };
+        xhr.onload=()=>{
+         if(xhr.status<200||xhr.status>=300)return reject(Error('R2 HTTP '+xhr.status));
+         const value=xhr.getResponseHeader('ETag');
+         if(!value)return reject(Error('لم يصل ETag من Cloudflare R2؛ تحقق من CORS وExpose-Headers: ETag'));
+         resolve(value);
+        };
+        xhr.onerror=()=>reject(Error('انقطع الاتصال أثناء رفع الجزء '+part.partNumber));
+        xhr.ontimeout=()=>reject(Error('انتهت مهلة رفع الجزء '+part.partNumber));
+        xhr.timeout=180000;
+        xhr.send(chunk);
+       });
        break;
-      }catch(error){lastError=error;if(attempt===4)throw Error('الجزء '+part.partNumber+' لم يرفع بعد 4 محاولات: '+(error?.message||'network error'));await new Promise(resolve=>setTimeout(resolve,1000*attempt));}
+      }catch(error){
+       done-=partLoaded;partLoaded=0;lastError=error;
+       const percent=Math.min(99,Math.floor(done/file.size*100));
+       progress.value=percent;progressText.textContent=percent+'%';
+       if(attempt===4)throw Error('الجزء '+part.partNumber+' لم يرفع بعد 4 محاولات: '+(error?.message||'network error'));
+       await new Promise(resolve=>setTimeout(resolve,1000*attempt));
+      }
      }
-     parts[i]={PartNumber:part.partNumber,ETag:etag};done+=chunk.size;
-     const percent=Math.min(100,Math.round(done/file.size*100));progress.value=percent;progressText.textContent=percent+'%';
+     parts[i]={PartNumber:part.partNumber,ETag:etag};
     }
    }
    await Promise.all(Array.from({length:Math.min(3,init.urls.length)},worker));
