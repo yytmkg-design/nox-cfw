@@ -242,7 +242,7 @@ async function loadHomeMetrics(){
   const total=document.querySelector('[data-store-total]'),previews=document.querySelector('[data-store-previews]');
   if(total)total.textContent=products.toLocaleString(lang);
   if(previews)previews.textContent=(videos.products||[]).length.toLocaleString(lang);
- }catch(error){const total=document.querySelector('[data-store-total]');if(total)total.textContent='50+';}
+ }catch(error){const total=document.querySelector('[data-store-total]'),previews=document.querySelector('[data-store-previews]');if(total)total.textContent='—';if(previews)previews.textContent='—';}
 }
 renderHomeCopy();loadHomeMetrics();
 $('#language').addEventListener('change',renderHomeCopy);
