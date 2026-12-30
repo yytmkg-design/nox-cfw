@@ -299,3 +299,7 @@ html[dir=rtl] .header-lower>.store-search .store-search-label{left:auto;right:11
 .contact .members-online{display:flex!important;align-items:center;font-size:10px;margin:0!important;padding:4px 8px;border-radius:20px;background:#a7d88b12}
 .contact .primary{margin-inline-start:0;flex:0 0 auto}
 @media(max-width:650px){.contact{justify-content:center;text-align:center;gap:14px;padding:22px 18px}.contact img{width:54px;height:54px}.contact .contact-copy{flex:1 1 100%}.contact .discord-members{justify-content:center}.contact .primary{width:100%;justify-content:center}}
+
+
+/* Clear category loading and empty states */
+.catalog-empty-state{grid-column:1/-1;margin:0;padding:28px 22px;border:1px dashed #a6bf8f45;border-radius:12px;background:#a7d88b08;color:#b7c7ae;text-align:center;font-size:13px;line-height:1.9}
