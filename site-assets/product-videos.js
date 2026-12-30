@@ -1,8 +1,8 @@
 const videoWords={
-  ar:{titles:{maps:'الخرائط',scripts:'السكربتات'},count:n=>`${n} فيديو معاينة`,order:'افتح تذكرة للطلب ↗',file:'ملف الفيديو',error:'تعذّر تشغيل المعاينة. افتح الفيديو مباشرة.'},
-  en:{titles:{maps:'Maps',scripts:'Scripts'},count:n=>`${n} video previews`,order:'Open a ticket to order ↗',file:'Video file',error:'Preview could not play. Open the video directly.'},
-  fr:{titles:{maps:'Maps',scripts:'Scripts'},count:n=>`${n} aperçus vidéo`,order:'Commander via un ticket ↗',file:'Fichier vidéo',error:'La vidéo ne peut pas être lue. Ouvrez-la directement.'},
-  tr:{titles:{maps:'Haritalar',scripts:'Scriptler'},count:n=>`${n} video önizlemesi`,order:'Sipariş için bilet aç ↗',file:'Video dosyası',error:'Önizleme oynatılamadı. Videoyu doğrudan açın.'}
+  ar:{titles:{maps:'الخرائط',scripts:'السكربتات'},count:n=>`${n} فيديو معاينة`,empty:'لا توجد منتجات في هذا القسم حاليًا.',loadError:'تعذّر تحميل المنتجات. حدّث الصفحة وحاول مرة أخرى.',order:'افتح تذكرة للطلب ↗',file:'ملف الفيديو',error:'تعذّر تشغيل المعاينة. افتح الفيديو مباشرة.'},
+  en:{titles:{maps:'Maps',scripts:'Scripts'},count:n=>`${n} video previews`,empty:'No products are available in this category yet.',loadError:'Products could not load. Refresh and try again.',order:'Open a ticket to order ↗',file:'Video file',error:'Preview could not play. Open the video directly.'},
+  fr:{titles:{maps:'Maps',scripts:'Scripts'},count:n=>`${n} aperçus vidéo`,empty:'Aucun produit disponible dans cette catégorie pour le moment.',loadError:'Impossible de charger les produits. Actualisez la page.',order:'Commander via un ticket ↗',file:'Fichier vidéo',error:'La vidéo ne peut pas être lue. Ouvrez-la directement.'},
+  tr:{titles:{maps:'Haritalar',scripts:'Scriptler'},count:n=>`${n} video önizlemesi`,empty:'Bu kategoride henüz ürün yok.',loadError:'Ürünler yüklenemedi. Sayfayı yenileyip tekrar deneyin.',order:'Sipariş için bilet aç ↗',file:'Video dosyası',error:'Önizleme oynatılamadı. Videoyu doğrudan açın.'}
 };
 const videoContainer=document.querySelector('[data-product-category]');
 const videoCount=document.querySelector('[data-video-product-count]');
@@ -20,6 +20,7 @@ async function renderProductVideos(){
     const catalog=await response.json();
     const items=catalog.products.filter(item=>item.category===category);
     if(videoCount)videoCount.textContent=words.count(items.length);
+    if(!items.length){const empty=document.createElement('p');empty.className='catalog-empty-state';empty.textContent=words.empty;videoContainer.append(empty);return;}
     for(const item of items){
       const card=document.createElement('article');card.className='file-product catalog-product video-product-card';card.id=`product-${item.id}`;card.dataset.productId=String(item.id);
       const media=document.createElement('div');media.className='catalog-video-wrap';
@@ -43,9 +44,10 @@ async function renderProductVideos(){
       const order=document.createElement('a');order.className='file-order';order.href='https://discord.com/channels/1541287033337675826';order.target='_blank';order.rel='noopener';order.textContent=words.order;bottom.append(price,order);
       heading.prepend(id);heading.append(release);body.append(heading,title,bottom);card.append(media,body);videoContainer.append(card);
     }
-  }catch{if(videoCount)videoCount.textContent='تعذّر تحميل الفيديوهات';}
+  }catch{if(videoCount)videoCount.textContent=words.loadError;const empty=document.createElement('p');empty.className='catalog-empty-state';empty.textContent=words.loadError;videoContainer.append(empty);}
 }
 renderProductVideos();
 document.querySelector('#language')?.addEventListener('change',renderProductVideos);
 
-(async()=>{try{const r=await fetch('/api/catalog');if(!r.ok)return;const d=await r.json();window.noxLiveCatalog=Object.fromEntries((d.products||[]).map(p=>[String(p.id),p]));for(const card of document.querySelectorAll('[data-product-id]')){const p=window.noxLiveCatalog[card.dataset.productId];const price=card.querySelector('.file-price b');if(p&&price)price.textContent='$'+p.price;}}catch{}})();
+(async()=>{try{const r=await fetch('/api/catalog',{cache:'no-store'});if(!r.ok)return;const d=await r.json();window.noxLiveCatalog=Object.fromEntries((d.products||[]).map(p=>[String(p.id),p]));for(const card of document.querySelectorAll('[data-product-id]')){const p=window.noxLiveCatalog[card.dataset.productId];const price=card.querySelector('.file-price b');if(p&&price)price.textContent='
++p.price;}}catch{}})();
