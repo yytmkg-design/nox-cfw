@@ -9,7 +9,7 @@ const redis=async(command,key,value,...args)=>{
  if(command==='SET'){const index=args.indexOf('EX');memory.set(key,{value,expires:index>=0?now+Number(args[index+1])*1000:Infinity});return 'OK';}
  throw Error('Unknown command');
 };
-Object.assign(process.env,{PUBLIC_URL:'https://nox.example',DISCORD_CLIENT_ID:'test',DISCORD_CLIENT_SECRET:'test',DISCORD_BOT_TOKEN:'test',REDIS_PREFIX:'test:'});
+Object.assign(process.env,{PUBLIC_URL:'https://nox.example',DISCORD_CLIENT_ID:'test',DISCORD_CLIENT_SECRET:'test',DISCORD_BOT_TOKEN:'test',TURNSTILE_SECRET:'turnstile-test',REDIS_PREFIX:'test:'});
 const id='123456789012345678',role='1541289675862573206';let mode='admin';
 const answer=(status,data)=>({ok:status>=200&&status<300,status,json:async()=>data});
 const discordFetch=async url=>{
@@ -23,8 +23,10 @@ const discordFetch=async url=>{
  if(url.endsWith('/roles'))return answer(200,[{id:role,name:'Co Owner',position:5,color:65280}]);
  throw Error('Unexpected Discord request');
 };
-const app1=createApp({redis,discordFetch}),app2=createApp({redis,discordFetch});
-const req=(url,method='GET',cookie='',body)=>new Request('https://nox.example'+url,{method,headers:{origin:'https://nox.example',cookie},...(body?{body:JSON.stringify(body)}:{})});
+const turnstileFetch=async(url,options)=>({ok:true,json:async()=>({success:options.body.get('response')==='valid-token',action:'login',hostname:'www.noxcfw.xyz'})});
+const app1=createApp({redis,discordFetch,turnstileFetch}),app2=createApp({redis,discordFetch,turnstileFetch});
+const req=(url,method='GET',cookie='',body)=>new Request('https://nox.example'+url,{method,headers:{origin:'https://nox.example',cookie,...(body&&method==='POST'?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+const formReq=(url,values)=>new Request('https://nox.example'+url,{method:'POST',headers:{origin:'https://nox.example','content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams(values)});
 const publicHome=await app1(req('/'));
 assert.equal(publicHome.status,200);
 const landing=await publicHome.text();
@@ -50,7 +52,9 @@ assert.equal((await app1(req('/cars.html'))).headers.get('location'),'/login');
 assert.equal((await app1(req('/api/status'))).status,401);
 assert.equal((await app1(req('/assets/nox-atmosphere.svg'))).status,200);
 assert.equal((await app1(req('/site-assets/index.html'))).headers.get('location'),'/login');
-const start=await app1(req('/auth/discord'));const state=new URL(start.headers.get('location')).searchParams.get('state');const oauth=start.headers.get('set-cookie').split(';')[0];
+const bypass=await app1(req('/auth/discord'));assert.equal(bypass.headers.get('location'),'/login?next=%2F');
+const rejected=await app1(formReq('/auth/discord',{'cf-turnstile-response':'bad-token'}));assert.equal(rejected.headers.get('location'),'/login?error=verification');
+const start=await app1(formReq('/auth/discord',{'cf-turnstile-response':'valid-token',next:'/'}));const state=new URL(start.headers.get('location')).searchParams.get('state');const oauth=start.headers.get('set-cookie').split(';')[0];
 const callback='/auth/callback?code=test&state='+state;
 const finish=await app2(req(callback,'GET',oauth));assert.equal(finish.headers.get('location'),'/');
 const cookies=finish.headers.getSetCookie();const session=cookies.find(c=>c.startsWith('sid=')).split(';')[0];
