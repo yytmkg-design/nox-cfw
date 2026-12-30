@@ -8,7 +8,10 @@ const arabic={};document.querySelectorAll('[data-t]').forEach(e=>arabic[e.datase
 const labels={ar:['المتجر','التحويلات','الطلبات','تسليم الملفات','الدعم الفني','التذاكر 🎫'],en:['Store','Transfers','Orders','File delivery','Technical support','Tickets 🎫'],fr:['Boutique','Transferts','Commandes','Livraison des fichiers','Assistance technique','Tickets 🎫'],tr:['Mağaza','Transferler','Siparişler','Dosya teslimi','Teknik destek','Biletler 🎫']};
 const stateText={ar:{open:'مفتوح',available:'متاحة',delivering:'جاري التسليم',closed:'مغلق',maintenance:'صيانة'},en:{open:'Open',available:'Available',delivering:'Delivering',closed:'Closed',maintenance:'Maintenance'},fr:{open:'Ouvert',available:'Disponible',delivering:'Livraison en cours',closed:'Fermé',maintenance:'Maintenance'},tr:{open:'Açık',available:'Kullanılabilir',delivering:'Teslim ediliyor',closed:'Kapalı',maintenance:'Bakım'}};
 const messages={ar:{live:'متصل بالخدمات',offline:'تعذّر تحديث الحالات',updated:'آخر تحقق: ',saved:'تم حفظ الحالات بنجاح',error:'تعذّر إتمام العملية. تحقق من الاتصال أو كلمة المرور.',loginError:'كلمة المرور غير صحيحة، أو تجاوزت المحاولات المتاحة.'},en:{live:'Services connected',offline:'Unable to refresh',updated:'Last checked: ',saved:'Statuses saved',error:'Unable to complete. Check your connection or password.',loginError:'Incorrect password or too many attempts.'},fr:{live:'Services connectés',offline:'Actualisation impossible',updated:'Dernière vérification : ',saved:'États enregistrés',error:'Échec. Vérifiez la connexion ou le mot de passe.',loginError:'Mot de passe incorrect ou trop de tentatives.'},tr:{live:'Hizmetlere bağlı',offline:'Güncellenemedi',updated:'Son kontrol: ',saved:'Durumlar kaydedildi',error:'İşlem başarısız. Bağlantıyı veya şifreyi kontrol edin.',loginError:'Şifre yanlış veya çok fazla deneme.'}};
-let lang=localStorage.getItem('nox-language')||'ar';if(!labels[lang])lang='ar';let statuses=null,connected=false,lastCheck=null;
+const supportedLanguages=['ar','en','fr','tr'];
+const browserLanguages=[...(navigator.languages||[]),navigator.language||''].filter(Boolean).map(value=>value.toLowerCase().split('-')[0]);
+const detectedLanguage=browserLanguages.find(value=>supportedLanguages.includes(value))||'en';
+let lang=localStorage.getItem('nox-language')||detectedLanguage;if(!supportedLanguages.includes(lang))lang=detectedLanguage;let statuses=null,connected=false,lastCheck=null;
 const icons=["<svg viewBox=\"0 0 32 34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10h24l-3-6H7zM6 10v17h20V10M12 27V17h8v10M4 10v3a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0v-3\"/></svg>","<svg viewBox=\"0 0 32 34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 10h22l-5-5M27 22H5l5 5\"/></svg>","<svg viewBox=\"0 0 32 34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"7\" y=\"6\" width=\"20\" height=\"23\" rx=\"3\"/><path d=\"M12 6V3h10v3M12 13h10M12 19h10M12 24h6\"/></svg>","<svg viewBox=\"0 0 32 34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3v17m-6-6 6 6 6-6M5 21v7h22v-7\"/></svg>","<svg viewBox=\"0 0 32 34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 18v-4a11 11 0 0 1 22 0v9c0 4-5 5-9 5\"/><rect x=\"3\" y=\"14\" width=\"6\" height=\"10\" rx=\"2\"/><rect x=\"23\" y=\"14\" width=\"6\" height=\"10\" rx=\"2\"/></svg>","<svg viewBox=\"0 0 32 34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h24v7a3 3 0 0 0 0 6v7H4v-7a3 3 0 0 0 0-6zM21 8v3m0 4v3m0 4v3\"/></svg>"];
 function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#language').value=lang;document.querySelectorAll('[data-t]').forEach(e=>{let value=lang==='ar'?arabic[e.dataset.t]:translations[lang][keys.indexOf(e.dataset.t)];if(e.dataset.t==='headline'||e.dataset.t==='intro'){if(lang==='ar')e.innerHTML=value;else{e.replaceChildren();value.split('\n').forEach((line,i)=>{if(i)e.append(document.createElement('br'));const span=document.createElement(i&&e.dataset.t==='headline'?'em':'span');span.textContent=line;e.append(span);});}}else e.textContent=value;});renderStatuses();}
 function renderStatuses(){if(!$('#statusGrid'))return;$('#connection').textContent=messages[lang][connected?'live':'offline'];$('#updated').textContent=lastCheck?messages[lang].updated+lastCheck.toLocaleTimeString(lang):'';$('#statusGrid').replaceChildren();labels[lang].forEach((label,i)=>{const card=document.createElement('article');card.className='status-card';const icon=document.createElement('span');icon.className='status-icon';icon.innerHTML=icons[i];const content=document.createElement('div'),h=document.createElement('h3'),state=document.createElement('div');h.textContent=label;state.className='state '+(statuses?.[i]||'maintenance');const dot=document.createElement('span');dot.className='dot';state.append(dot,document.createTextNode(statuses?stateText[lang][statuses[i]]:'—'));content.append(h,state);card.append(icon,content);$('#statusGrid').append(card);});}
@@ -53,10 +56,62 @@ function introLanguage(){const names={ar:'تواصل عبر ديسكورد',en:'
 
 const fileCopy={ar:{title:'Files — ملفات السيرفرات',count:'3 منتجات متاحة للطلب',videoPreview:'معاينة بالفيديو',updated:'آخر تحديث',rtTitle:'ملفات ريسبكت كاملة',rtDescription:'الملفات كاملة ومحدثة',mtTitle:'ملفات MT كاملة',mtDescription:'للطلب، افتح تذكرة عبر ديسكورد.',respectArenaTitle:'Respect Arena Files',respectArenaDescription:'ملفات Respect Arena',order:'افتح تذكرة للطلب ↗',note:'يفتح الزر سيرفر ديسكورد. افتح تذكرة واذكر اسم الملفات لإتمام الطلب.',browse:'عرض الملفات ↙'},en:{title:'Files — Server packages',count:'3 products to order',videoPreview:'Video preview',updated:'Latest update',rtTitle:'Complete Respect files',rtDescription:'Complete and updated files',mtTitle:'Complete MT files',mtDescription:'Open a Discord ticket to order.',respectArenaTitle:'Respect Arena Files',respectArenaDescription:'Respect Arena files',order:'Open a ticket to order ↗',note:'The button opens the Discord server. Open a ticket and specify your package to place an order.',browse:'Browse files ↙'},fr:{title:'Files — Packs serveur',count:'3 produits à commander',videoPreview:'Aperçu vidéo',updated:'Dernière mise à jour',rtTitle:'Fichiers Respect complets',rtDescription:'Fichiers complets et à jour',mtTitle:'Fichiers MT complets',mtDescription:'Ouvrez un ticket Discord pour commander.',respectArenaTitle:'Fichiers Respect Arena',respectArenaDescription:'Fichiers Respect Arena',order:'Commander via un ticket ↗',note:'Le bouton ouvre le serveur Discord. Ouvrez un ticket et précisez le pack souhaité.',browse:'Voir les fichiers ↙'},tr:{title:'Files — Sunucu paketleri',count:'Sipariş için 3 ürün',videoPreview:'Video önizleme',updated:'Son güncelleme',rtTitle:'Tam Respect dosyaları',rtDescription:'Eksiksiz ve güncel dosyalar',mtTitle:'Tam MT dosyaları',mtDescription:'Sipariş için Discord bileti açın.',respectArenaTitle:'Respect Arena Files',respectArenaDescription:'Respect Arena dosyaları',order:'Sipariş için bilet aç ↗',note:'Düğme Discord sunucusunu açar. Bir bilet açıp istediğiniz paketi belirtin.',browse:'Dosyaları görüntüle ↙'}};function renderFiles(){document.querySelectorAll('[data-files-text]').forEach(e=>e.textContent=fileCopy[lang][e.dataset.filesText]);}$('#language').addEventListener('change',renderFiles);renderFiles();
 
-let previewPack='RT',previewIndex=0,previewCount=26,previewTrigger=null;
-function showPreview(){ $('#previewImage').src='assets/previews/'+previewPack+'/'+previewIndex+'.jpg';$('#previewTitle').textContent=previewPack==='RT'?'RESPECT / RT':previewPack==='MT'?'MT':'RESPECT ARENA';$('#previewCounter').textContent=(previewIndex+1)+' / '+previewCount;}
-for(const gallery of document.querySelectorAll('.product-gallery')){let selected=0;const cover=gallery.querySelector('.gallery-cover');gallery.querySelectorAll('[data-image]').forEach(button=>{button.onclick=()=>{selected=Number(button.dataset.image);cover.querySelector('img').src='assets/previews/'+gallery.dataset.pack+'/'+selected+'.jpg';gallery.querySelectorAll('[data-image]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));};});cover.onclick=()=>{previewPack=gallery.dataset.pack;previewCount=Number(gallery.dataset.count);previewIndex=selected;previewTrigger=cover;showPreview();$('#previewDialog').showModal();};}
-if($('#previewDialog')){$('#previewPrevious').onclick=()=>{previewIndex=(previewIndex-1+previewCount)%previewCount;showPreview();};$('#previewNext').onclick=()=>{previewIndex=(previewIndex+1)%previewCount;showPreview();};$('#previewClose').onclick=()=>$('#previewDialog').close();$('#previewDialog').addEventListener('close',()=>previewTrigger?.focus());$('#previewDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();$('#previewPrevious').click();}if(e.key==='ArrowRight'){e.preventDefault();$('#previewNext').click();}});$('#previewDialog').addEventListener('click',e=>{if(e.target===$('#previewDialog'))$('#previewDialog').close();});}
+let activeGallery=null,previewTrigger=null;
+function showPreview(){
+ if(!activeGallery)return;
+ const {pack,index,count}=activeGallery;
+ const image=$('#previewImage');
+ image.src='assets/previews/'+pack+'/'+index+'.jpg';
+ image.alt='Preview '+pack+' '+(index+1);
+ $('#previewTitle').textContent=pack==='RT'?'RESPECT / RT':pack==='MT'?'MT':'RESPECT ARENA';
+ $('#previewCounter').textContent=(index+1)+' / '+count;
+ $('#previewDialog').dataset.activePack=pack;
+}
+function movePreview(step){
+ if(!activeGallery)return;
+ activeGallery.index=(activeGallery.index+step+activeGallery.count)%activeGallery.count;
+ showPreview();
+}
+for(const gallery of document.querySelectorAll('.product-gallery')){
+ const state={pack:gallery.dataset.pack,count:Number(gallery.dataset.count),index:0};
+ const cover=gallery.querySelector('.gallery-cover');
+ const coverImage=cover.querySelector('img');
+ gallery.querySelectorAll('[data-image]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   state.index=Number(button.dataset.image);
+   coverImage.src='assets/previews/'+state.pack+'/'+state.index+'.jpg';
+   gallery.querySelectorAll('[data-image]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  });
+ });
+ cover.addEventListener('click',()=>{
+  activeGallery=state;
+  previewTrigger=cover;
+  showPreview();
+  $('#previewDialog').showModal();
+ });
+}
+if($('#previewDialog')){
+ $('#previewPrevious').onclick=()=>movePreview(-1);
+ $('#previewNext').onclick=()=>movePreview(1);
+ $('#previewClose').onclick=()=>$('#previewDialog').close();
+ $('#previewDialog').addEventListener('close',()=>{activeGallery=null;previewTrigger?.focus();});
+ $('#previewDialog').addEventListener('keydown',event=>{
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+   event.preventDefault();
+   movePreview(event.key==='ArrowLeft'?-1:1);
+  }
+ });
+ $('#previewDialog').addEventListener('click',event=>{if(event.target===$('#previewDialog'))$('#previewDialog').close();});
+ const stage=$('#previewDialog').querySelector('.preview-stage');
+ let touchStartX=null;
+ stage.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0]?.clientX??null;},{passive:true});
+ stage.addEventListener('touchend',event=>{
+  if(touchStartX===null)return;
+  const delta=event.changedTouches[0].clientX-touchStartX;
+  if(Math.abs(delta)>45)movePreview(delta<0?1:-1);
+  touchStartX=null;
+ },{passive:true});
+}
 
 const carsCopy={ar:{title:'Cars — السيارات',label:'قسم السيارات',browse:'عرض قسم السيارات ↙',emptyTitle:'السيارات تُضاف قريبًا',emptyDescription:'ستظهر السيارات المتاحة هنا مع الصور والأسعار.'},en:{title:'Cars — Vehicles',label:'Vehicle collection',browse:'Browse cars ↙',emptyTitle:'Cars coming soon',emptyDescription:'Available cars will appear here with photos and prices.'},fr:{title:'Cars — Véhicules',label:'Collection de véhicules',browse:'Voir les véhicules ↙',emptyTitle:'Véhicules à venir',emptyDescription:'Les véhicules disponibles seront présentés ici avec photos et prix.'},tr:{title:'Cars — Araçlar',label:'Araç koleksiyonu',browse:'Araçları görüntüle ↙',emptyTitle:'Araçlar yakında eklenecek',emptyDescription:'Mevcut araçlar fotoğraf ve fiyatlarıyla burada gösterilecek.'}};function renderCars(){document.querySelectorAll('[data-cars-text]').forEach(e=>e.textContent=carsCopy[lang][e.dataset.carsText]);}$('#language').addEventListener('change',renderCars);renderCars();
 
@@ -67,6 +122,54 @@ const vipCopy={ar:{title:'باك سيارات VIP',description:'للطلب، ا�
 const policeCopy={ar:{title:'باك مركبات الشرطة',description:'للطلب، افتح تذكرة عبر ديسكورد.',video:'▶ مشاهدة فيديو المعاينة'},en:{title:'Police vehicle pack',description:'Open a Discord ticket to order.',video:'▶ Watch video preview'},fr:{title:'Pack de véhicules de police',description:'Ouvrez un ticket Discord pour commander.',video:'▶ Voir la vidéo'},tr:{title:'Polis araç paketi',description:'Sipariş için Discord bileti açın.',video:'▶ Önizleme videosunu izle'}};function renderPolice(){document.querySelectorAll('[data-police-text]').forEach(e=>e.textContent=policeCopy[lang][e.dataset.policeText]);}$('#language').addEventListener('change',renderPolice);renderPolice();
 
 function renderCarFive(){document.querySelectorAll('[data-car-five-title]').forEach(e=>e.textContent={ar:'باك سيارات',en:'Vehicle pack',fr:'Pack de véhicules',tr:'Araç paketi'}[lang]);}$('#language').addEventListener('change',renderCarFive);renderCarFive();
+
+
+const resourceCardWords={
+ ar:{
+  maps:{title:'الخرائط',browse:'عرض قسم الخرائط ↙',description:'خرائط وتصاميم داخلية لسيرفرات FiveM.',meta:'MAPS / MLO'},
+  cars:{title:'السيارات',browse:'عرض قسم السيارات ↙',description:'سيارات ومركبات لإضافتها إلى سيرفرك.',meta:'VEHICLES'},
+  scripts:{title:'السكربتات',browse:'عرض قسم السكربتات ↙',description:'سكربتات لإضافة أنظمة وخصائص للسيرفر.',meta:'SCRIPTS'},
+  files:{title:'الملفات',browse:'عرض الملفات ↙',description:'ملفات وموارد لتجهيز سيرفرك وتطويره.',meta:'SERVER FILES'},
+  pvp:{title:'PVP',browse:'عرض قسم PVP ↙',description:'منتجات وموارد PVP.',meta:'PLAYER VS PLAYER'}
+ },
+ en:{
+  maps:{title:'Maps',browse:'Browse maps ↙',description:'Fresh maps and interiors for your FiveM world.',meta:'MAPS / MLO'},
+  cars:{title:'Cars',browse:'Browse cars ↙',description:'Vehicles that give your server its own identity.',meta:'VEHICLES'},
+  scripts:{title:'Scripts',browse:'Browse scripts ↙',description:'Systems and features that expand gameplay.',meta:'SCRIPTS'},
+  files:{title:'Files',browse:'Browse files ↙',description:'Server files and resources for your setup.',meta:'SERVER FILES'},
+  pvp:{title:'PVP',browse:'Browse PVP ↙',description:'PVP products and resources.',meta:'PLAYER VS PLAYER'}
+ },
+ fr:{
+  maps:{title:'Maps',browse:'Voir les maps ↙',description:'De nouveaux espaces et intérieurs pour FiveM.',meta:'MAPS / MLO'},
+  cars:{title:'Véhicules',browse:'Voir les véhicules ↙',description:'Des véhicules pour donner une identité à votre serveur.',meta:'VÉHICULES'},
+  scripts:{title:'Scripts',browse:'Voir les scripts ↙',description:'Des systèmes et fonctions pour enrichir le jeu.',meta:'SCRIPTS'},
+  files:{title:'Fichiers',browse:'Voir les fichiers ↙',description:'Des ressources pour compléter votre serveur.',meta:'FICHIERS SERVEUR'},
+  pvp:{title:'PVP',browse:'Voir PVP ↙',description:'Produits et ressources PVP.',meta:'JOUEUR CONTRE JOUEUR'}
+ },
+ tr:{
+  maps:{title:'Haritalar',browse:'Haritaları görüntüle ↙',description:'FiveM dünyanız için yeni haritalar ve iç mekânlar.',meta:'HARİTALAR / MLO'},
+  cars:{title:'Araçlar',browse:'Araçları görüntüle ↙',description:'Sunucunuza farklı bir kimlik katan araçlar.',meta:'ARAÇLAR'},
+  scripts:{title:'Scriptler',browse:'Scriptleri görüntüle ↙',description:'Oynanışı geliştiren sistemler ve özellikler.',meta:'SCRIPT'},
+  files:{title:'Dosyalar',browse:'Dosyaları görüntüle ↙',description:'Sunucu kurulumunuzu tamamlayan kaynaklar.',meta:'SUNUCU DOSYALARI'},
+  pvp:{title:'PVP',browse:'PVP bölümünü görüntüle ↙',description:'PVP ürünleri ve kaynakları.',meta:'OYUNCUYA KARŞI OYUNCU'}
+ }
+};
+function renderResourceCards(){
+ document.querySelectorAll('[data-resource-card]').forEach(card=>{
+  const words=resourceCardWords[lang]?.[card.dataset.resourceCard];
+  if(!words)return;
+  const title=card.querySelector('[data-resource-title]');
+  const browse=card.querySelector('[data-resource-browse]');
+  const description=card.querySelector('[data-resource-description]');
+  const meta=card.querySelector('[data-resource-meta]');
+  if(title)title.textContent=words.title;
+  if(browse)browse.textContent=words.browse;
+  if(description)description.textContent=words.description;
+  if(meta)meta.textContent=words.meta;
+ });
+}
+$('#language').addEventListener('change',renderResourceCards);
+renderResourceCards();
 
 function categoryLanguage(){document.querySelectorAll('[data-category-home]').forEach(e=>e.textContent={ar:'الرئيسية',en:'Home',fr:'Accueil',tr:'Ana sayfa'}[lang]);}$('#language').addEventListener('change',categoryLanguage);categoryLanguage();
 
