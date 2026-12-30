@@ -81,28 +81,48 @@ let featuredSelection=[...featuredCatalog];
 async function loadFeaturedCatalog(){
  if(!$('#featuredProducts'))return;
  try{
-  const response=await fetch('/product-videos.json',{cache:'force-cache'});
-  if(!response.ok)throw Error('Catalog unavailable');
-  const catalog=await response.json();
-  const products=catalog.products||[];
-  // Choose three random products across all five store sections on every page load.
-  const fileProducts=[
-   {name:'ملفات ريسبكت كاملة',en:'Complete Respect files',price:25,image:'assets/previews/RT/0.jpg',page:'files.html',type:'FILES',id:'file-rt'},
-   {name:'ملفات MT كاملة',en:'Complete MT files',price:15,image:'assets/previews/MT/0.jpg',page:'files.html',type:'FILES',id:'file-mt'},
-   {name:'Respect Arena Files',en:'Respect Arena Files',price:15,image:'assets/previews/Respect-Arena/0.jpg',page:'files.html',type:'FILES',id:'file-respect-arena'}
+  const [catalogResponse,liveResponse]=await Promise.all([
+   fetch('/product-videos.json',{cache:'force-cache'}),
+   fetch('/api/catalog',{cache:'no-store'}).catch(()=>null)
+  ]);
+  if(!catalogResponse.ok)throw Error('Catalog unavailable');
+  const catalog=await catalogResponse.json();
+  const videoProducts=catalog.products||[];
+  const live=liveResponse?.ok?await liveResponse.json():null;
+  const liveProducts=Array.isArray(live?.products)?live.products:null;
+  const fileImages={
+   'file-rt':'assets/previews/RT/0.jpg',
+   'file-mt':'assets/previews/MT/0.jpg',
+   'file-respect-arena':'assets/previews/Respect-Arena/0.jpg'
+  };
+  const carImages={
+   'car-ems':'assets/ems-vehicles.png',
+   'car-vip':'assets/vip-vehicles.webp',
+   'car-police':'assets/police-vehicles.jpg'
+  };
+  const sourceProducts=liveProducts||[
+   ...videoProducts.filter(p=>['maps','cars','scripts','pvp'].includes(p.category)),
+   {id:'file-rt',name:'ملفات ريسبكت كاملة',category:'files',price:25,page:'files.html'},
+   {id:'file-mt',name:'ملفات MT كاملة',category:'files',price:15,page:'files.html'},
+   {id:'file-respect-arena',name:'Respect Arena Files',category:'files',price:15,page:'files.html'}
   ];
-  const allProducts=[
-   ...products.filter(product=>['maps','cars','scripts','pvp'].includes(product.category)).map(product=>({
-    name:product.name,en:product.name,price:product.price??5,image:product.poster||'assets/logo.webp',
-    page:product.category+'.html',type:product.category.toUpperCase(),id:product.id
-   })),
-   ...fileProducts
-  ];
+  const allProducts=sourceProducts.filter(p=>['maps','cars','scripts','files','pvp'].includes(p.category)).map(product=>{
+   const video=videoProducts.find(item=>String(item.id)===String(product.id));
+   return {
+    name:product.name||video?.name||String(product.id),
+    en:product.name||video?.name||String(product.id),
+    price:product.price??video?.price??5,
+    image:video?.poster||fileImages[product.id]||carImages[product.id]||'assets/logo.webp',
+    page:product.page||product.category+'.html',
+    type:product.category.toUpperCase(),
+    id:product.id
+   };
+  });
   for(let i=allProducts.length-1;i>0;i--){
    const j=Math.floor(Math.random()*(i+1));
    [allProducts[i],allProducts[j]]=[allProducts[j],allProducts[i]];
   }
-  featuredSelection=[...featuredCatalog,...allProducts.slice(0,3)];
+  featuredSelection=allProducts.slice(0,3);
  }catch(error){featuredSelection=[...featuredCatalog];}
  renderFeatured();
 }
