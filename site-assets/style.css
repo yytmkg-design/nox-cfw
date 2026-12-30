@@ -218,3 +218,71 @@ html[dir=rtl] .header-lower>.store-search .store-search-label{left:auto;right:11
  .header-lower .discord-members>svg{width:17px;height:17px}
  .header-lower .members-online{font-size:8px}
 }
+
+
+/* Final header order: navigation, one compact Discord status chip, then search. */
+@media(min-width:1001px){
+ header>.header-lower{
+  display:flex!important;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  direction:rtl;
+  padding:10px 0 12px;
+ }
+ .header-lower nav{
+  order:0;
+  flex:1 1 auto;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:nowrap;
+  gap:clamp(5px,.7vw,11px);
+  min-width:0;
+ }
+ .header-lower nav a{padding:7px 9px;font-size:10px}
+ .header-lower .discord-members{
+  order:1;
+  flex:0 0 auto;
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-width:0;
+  margin:0!important;
+  padding:7px 11px!important;
+  border:1px solid #a7d88b25!important;
+  border-radius:8px;
+  background:#111b17;
+  white-space:nowrap;
+ }
+ .header-lower .discord-members>svg{display:none}
+ .header-lower .discord-members>div{display:flex;align-items:baseline;gap:5px;line-height:1.2}
+ .header-lower .discord-members strong{font-size:12px}
+ .header-lower .discord-members [data-members-label]{font-size:8px}
+ .header-lower .members-online{display:flex!important;align-items:center;font-size:8px;margin:0!important;padding:3px 7px}
+ .header-lower>.store-search{
+  order:2;
+  flex:0 0 175px;
+  width:175px;
+  max-width:175px;
+  margin:0!important;
+ }
+}
+@media(max-width:1000px){
+ header>.header-lower{display:flex!important;align-items:center;justify-content:center;gap:10px}
+ .header-lower nav{display:none!important}
+ .header-lower .discord-members{
+  order:1;flex:0 0 auto;width:auto;min-width:0;
+  display:flex!important;align-items:center;gap:7px;
+  margin:0!important;padding:6px 10px!important;
+  border:1px solid #a7d88b25!important;border-radius:8px;
+  background:#111b17;white-space:nowrap
+ }
+ .header-lower .discord-members>svg{display:none}
+ .header-lower .discord-members>div{display:flex;align-items:baseline;gap:5px;line-height:1.2}
+ .header-lower .discord-members strong{font-size:12px}
+ .header-lower .discord-members [data-members-label]{font-size:8px}
+ .header-lower .members-online{display:flex!important;font-size:8px;margin:0!important;padding:3px 7px}
+ .header-lower>.store-search{order:0;flex:0 1 220px;width:220px;max-width:220px;margin:0!important}
+}
