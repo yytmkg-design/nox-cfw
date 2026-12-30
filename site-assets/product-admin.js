@@ -37,5 +37,5 @@
  async function open(){await new Promise(r=>setTimeout(r,250));if($('#adminDialog')?.open&&!$('#editView')?.hidden)loadManager();}
  document.querySelector('#adminButton')?.addEventListener('click',open);document.querySelector('#footerAdmin')?.addEventListener('click',open);
  const dialog=$('#adminDialog');if(dialog)new MutationObserver(()=>{if(dialog.open&&!$('#editView')?.hidden)loadManager();}).observe(dialog,{attributes:true,attributeFilter:['open']});
- loadCatalog();
+ // Catalog data is fetched only when an administrator opens the manager.
 })();
