@@ -56,16 +56,41 @@ function introLanguage(){const names={ar:'تواصل عبر ديسكورد',en:'
 
 const fileCopy={ar:{title:'Files — ملفات السيرفرات',count:'3 منتجات متاحة للطلب',videoPreview:'معاينة بالفيديو',updated:'آخر تحديث',rtTitle:'ملفات ريسبكت كاملة',rtDescription:'الملفات كاملة ومحدثة',mtTitle:'ملفات MT كاملة',mtDescription:'للطلب، افتح تذكرة عبر ديسكورد.',respectArenaTitle:'Respect Arena Files',respectArenaDescription:'ملفات Respect Arena',order:'افتح تذكرة للطلب ↗',note:'يفتح الزر سيرفر ديسكورد. افتح تذكرة واذكر اسم الملفات لإتمام الطلب.',browse:'عرض الملفات ↙'},en:{title:'Files — Server packages',count:'3 products to order',videoPreview:'Video preview',updated:'Latest update',rtTitle:'Complete Respect files',rtDescription:'Complete and updated files',mtTitle:'Complete MT files',mtDescription:'Open a Discord ticket to order.',respectArenaTitle:'Respect Arena Files',respectArenaDescription:'Respect Arena files',order:'Open a ticket to order ↗',note:'The button opens the Discord server. Open a ticket and specify your package to place an order.',browse:'Browse files ↙'},fr:{title:'Files — Packs serveur',count:'3 produits à commander',videoPreview:'Aperçu vidéo',updated:'Dernière mise à jour',rtTitle:'Fichiers Respect complets',rtDescription:'Fichiers complets et à jour',mtTitle:'Fichiers MT complets',mtDescription:'Ouvrez un ticket Discord pour commander.',respectArenaTitle:'Fichiers Respect Arena',respectArenaDescription:'Fichiers Respect Arena',order:'Commander via un ticket ↗',note:'Le bouton ouvre le serveur Discord. Ouvrez un ticket et précisez le pack souhaité.',browse:'Voir les fichiers ↙'},tr:{title:'Files — Sunucu paketleri',count:'Sipariş için 3 ürün',videoPreview:'Video önizleme',updated:'Son güncelleme',rtTitle:'Tam Respect dosyaları',rtDescription:'Eksiksiz ve güncel dosyalar',mtTitle:'Tam MT dosyaları',mtDescription:'Sipariş için Discord bileti açın.',respectArenaTitle:'Respect Arena Files',respectArenaDescription:'Respect Arena dosyaları',order:'Sipariş için bilet aç ↗',note:'Düğme Discord sunucusunu açar. Bir bilet açıp istediğiniz paketi belirtin.',browse:'Dosyaları görüntüle ↙'}};function renderFiles(){document.querySelectorAll('[data-files-text]').forEach(e=>e.textContent=fileCopy[lang][e.dataset.filesText]);}$('#language').addEventListener('change',renderFiles);renderFiles();
 
+const galleryFileNames={
+ 'Respect-Arena':['0z6z55r.webp','178w8xp.webp','1bmfb6f.webp','57qx117.webp','67rk47r.webp','8272mmp.webp','99z7n08.webp','9qh7sq8.webp','b13xfdz.webp','h114nd9.webp','j1572d2.webp','jt7jw5z.webp','m684117.webp','npvrf3f.webp','qb34h59.webp','rsb16kj.webp','sm6zmjn.webp','tt2378h.webp','wp6t03r.webp','x0091kp.webp']
+};
+function galleryImage(pack,index){return 'assets/previews/'+pack+'/'+(galleryFileNames[pack]?.[index]||index+'.jpg');}
+
 let activeGallery=null,previewTrigger=null;
+function syncGallerySelection(){
+ if(!activeGallery)return;
+ const {pack,index,count}=activeGallery;
+ const gallery=[...document.querySelectorAll('.product-gallery')].find(item=>item.dataset.pack===pack);
+ if(gallery){
+  const coverImage=gallery.querySelector('.gallery-cover img');
+  if(coverImage)coverImage.src=galleryImage(pack,index);
+  gallery.querySelectorAll('[data-image]').forEach(button=>{
+   const selected=Number(button.dataset.image)===index;
+   button.setAttribute('aria-pressed',String(selected));
+   if(selected)button.scrollIntoView?.({block:'nearest',inline:'nearest'});
+  });
+ }
+}
 function showPreview(){
  if(!activeGallery)return;
  const {pack,index,count}=activeGallery;
  const image=$('#previewImage');
- image.src='assets/previews/'+pack+'/'+index+'.jpg';
+ image.src=galleryImage(pack,index);
  image.alt='Preview '+pack+' '+(index+1);
  $('#previewTitle').textContent=pack==='RT'?'RESPECT / RT':pack==='MT'?'MT':'RESPECT ARENA';
  $('#previewCounter').textContent=(index+1)+' / '+count;
  $('#previewDialog').dataset.activePack=pack;
+ syncGallerySelection();
+ // Warm the adjacent frames so navigation feels instant.
+ [index-1,index+1].forEach(next=>{
+  const preload=new Image();
+  preload.src=galleryImage(pack,(next+count)%count);
+ });
 }
 function movePreview(step){
  if(!activeGallery)return;
@@ -73,28 +98,38 @@ function movePreview(step){
  showPreview();
 }
 for(const gallery of document.querySelectorAll('.product-gallery')){
- const state={pack:gallery.dataset.pack,count:Number(gallery.dataset.count),index:0};
+ const pack=gallery.dataset.pack;
+ const count=Number(gallery.dataset.count)||gallery.querySelectorAll('[data-image]').length;
+ const state={pack,count,index:0};
  const cover=gallery.querySelector('.gallery-cover');
- const coverImage=cover.querySelector('img');
+ const coverImage=cover?.querySelector('img');
  gallery.querySelectorAll('[data-image]').forEach(button=>{
+  const index=Number(button.dataset.image);
+  const src=galleryImage(pack,index);
+  const thumb=button.querySelector('img');
+  if(thumb)thumb.src=src;
+  button.setAttribute('aria-pressed',String(index===0));
   button.addEventListener('click',()=>{
-   state.index=Number(button.dataset.image);
-   coverImage.src='assets/previews/'+state.pack+'/'+state.index+'.jpg';
+   state.index=index;
+   if(coverImage)coverImage.src=src;
    gallery.querySelectorAll('[data-image]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
   });
  });
- cover.addEventListener('click',()=>{
-  activeGallery=state;
-  previewTrigger=cover;
-  showPreview();
-  $('#previewDialog').showModal();
- });
+ if(cover){
+  if(coverImage)coverImage.src=galleryImage(pack,0);
+  cover.addEventListener('click',()=>{
+   activeGallery=state;
+   previewTrigger=cover;
+   showPreview();
+   $('#previewDialog').showModal();
+  });
+ }
 }
 if($('#previewDialog')){
  $('#previewPrevious').onclick=()=>movePreview(-1);
  $('#previewNext').onclick=()=>movePreview(1);
  $('#previewClose').onclick=()=>$('#previewDialog').close();
- $('#previewDialog').addEventListener('close',()=>{activeGallery=null;previewTrigger?.focus();});
+ $('#previewDialog').addEventListener('close',()=>{activeGallery=null;previewTrigger?.focus();previewTrigger=null;});
  $('#previewDialog').addEventListener('keydown',event=>{
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
    event.preventDefault();
@@ -170,6 +205,32 @@ function renderResourceCards(){
 }
 $('#language').addEventListener('change',renderResourceCards);
 renderResourceCards();
+function enhanceResourceCards(){
+ const cards=[...document.querySelectorAll('[data-resource-card]')];
+ cards.forEach(card=>{
+  const link=card.querySelector('[data-resource-browse]');
+  if(!link)return;
+  card.tabIndex=0;
+  card.setAttribute('role','link');
+  card.setAttribute('aria-label',link.textContent.trim());
+  const navigate=()=>location.href=link.href;
+  card.addEventListener('click',event=>{if(!event.target.closest('a,button'))navigate();});
+  card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();navigate();}});
+  card.addEventListener('pointermove',event=>{
+   const rect=card.getBoundingClientRect();
+   card.style.setProperty('--pointer-x',(event.clientX-rect.left)+'px');
+   card.style.setProperty('--pointer-y',(event.clientY-rect.top)+'px');
+  },{passive:true});
+ });
+ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.dataset.reveal='shown';observer.unobserve(entry.target);}
+  }),{threshold:.12,rootMargin:'0px 0px -24px 0px'});
+  cards.forEach(card=>{card.dataset.reveal='pending';observer.observe(card);});
+ }
+}
+enhanceResourceCards();
+
 
 function categoryLanguage(){document.querySelectorAll('[data-category-home]').forEach(e=>e.textContent={ar:'الرئيسية',en:'Home',fr:'Accueil',tr:'Ana sayfa'}[lang]);}$('#language').addEventListener('change',categoryLanguage);categoryLanguage();
 
