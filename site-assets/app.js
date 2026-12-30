@@ -89,7 +89,7 @@ async function loadFeaturedCatalog(){
   const latest=categories.flatMap(category=>products
    .filter(product=>product.category===category)
    .sort((a,b)=>Number(b.id||0)-Number(a.id||0))
-   .slice(0,2));
+   .slice(0,2)).slice(0,3);
   featuredSelection=[...featuredCatalog,...latest.map(product=>({
    name:product.name,en:product.name,price:product.price??5,image:product.poster||'assets/logo.webp',
    page:(product.category||'cars')+'.html',type:String(product.category||'cars').toUpperCase(),id:product.id
