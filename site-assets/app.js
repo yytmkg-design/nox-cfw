@@ -100,7 +100,7 @@ async function loadFeaturedCatalog(){
    'car-vip':'assets/vip-vehicles.webp',
    'car-police':'assets/police-vehicles.jpg'
   };
-  const sourceProducts=liveProducts||[
+  const sourceProducts=liveProducts?.length?liveProducts:[
    ...videoProducts.filter(p=>['maps','cars','scripts','pvp'].includes(p.category)),
    {id:'file-rt',name:'ملفات ريسبكت كاملة',category:'files',price:25,page:'files.html'},
    {id:'file-mt',name:'ملفات MT كاملة',category:'files',price:15,page:'files.html'},
@@ -142,20 +142,24 @@ async function loadFeaturedCatalog(){
 }
 function renderFeatured(){
  if(!$('#featuredProducts'))return;
- const words={ar:['مختارات من المتجر','تصفّح الأقسام ↗','عرض المنتج ↗'],en:['Discover the store','Browse categories ↗','View product ↗'],fr:['À découvrir','Voir les catégories ↗','Voir le produit ↗'],tr:['Mağazadan seçmeler','Kategorilere göz at ↗','Ürünü görüntüle ↗']}[lang];
- $('[data-featured-title]').textContent=words[0];$('[data-featured-all]').textContent=words[1];$('[data-featured-all]').href='/#resources';
- $('#featuredProducts').replaceChildren();
+ const words={ar:['مختارات من المتجر','تصفّح جميع الأقسام ↗','عرض المنتج ↗'],en:['Store highlights','Browse all categories ↗','View product ↗'],fr:['Sélection de la boutique','Voir toutes les catégories ↗','Voir le produit ↗'],tr:['Mağaza seçkisi','Tüm kategorilere göz at ↗','Ürünü görüntüle ↗']}[lang]||['مختارات من المتجر','تصفّح جميع الأقسام ↗','عرض المنتج ↗'];
+ $('[data-featured-title]').textContent=words[0];
+ $('[data-featured-all]').textContent=words[1];
+ $('[data-featured-all]').href='/#resources';
+ const grid=$('#featuredProducts');
+ grid.replaceChildren();
  for(const product of featuredSelection){
   const card=document.createElement('article');card.className='featured-product';
   const media=document.createElement('div');media.className='featured-media';
-  const mediaLink=document.createElement('a');mediaLink.href=product.page+(product.id?'#product-'+product.id:'');
-  const img=document.createElement('img');img.src=product.image||'assets/logo.webp';img.alt=lang==='ar'?product.name:product.en;img.loading='lazy';img.decoding='async';mediaLink.append(img);media.append(mediaLink);
-  const content=document.createElement('div');content.className='featured-content';
+  const mediaLink=document.createElement('a');mediaLink.href=product.page+(product.id?'#product-'+product.id:'');mediaLink.setAttribute('aria-label',words[2]+' '+product.name);
+  const img=document.createElement('img');img.src=product.image||'assets/logo.webp';img.alt=lang==='ar'?product.name:product.en;img.loading='lazy';img.decoding='async';img.onerror=()=>{img.onerror=null;img.src='assets/logo.webp';};mediaLink.append(img);media.append(mediaLink);
+  const body=document.createElement('div');body.className='featured-content';
   const tag=document.createElement('small');tag.textContent=product.type;
   const title=document.createElement('h3');title.textContent=lang==='ar'?product.name:product.en;
   const bottom=document.createElement('div');bottom.className='featured-bottom';
-  const price=document.createElement('strong');price.textContent=product.price==null?'—':'link.href=product.page+(product.id?'#product-'+product.id:'');link.textContent=words[2];
-  bottom.append(price,link);content.append(tag,title,bottom);card.append(media,content);$('#featuredProducts').append(card);
+  const price=document.createElement('strong');price.textContent=product.price==null?'—':'$'+product.price;
+  const link=document.createElement('a');link.href=mediaLink.href;link.textContent=words[2];
+  bottom.append(price,link);body.append(tag,title,bottom);card.append(media,body);grid.append(card);
  }
 }
 $('#language').addEventListener('change',renderFeatured);
