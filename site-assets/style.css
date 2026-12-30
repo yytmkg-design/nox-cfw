@@ -536,3 +536,68 @@ footer{max-width:1440px;margin:auto;padding-inline:clamp(18px,5vw,70px);letter-s
  .featured-product,.featured-media img,.file-product,.status-card{transition:none}
  .featured-product:hover,.file-product:hover,.status-card:hover{transform:none}
 }
+
+
+/* NOX layout pass — consistent header, clearer focus states and responsive cards */
+header{
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr);
+ grid-template-areas:"brand tools" "lower lower";
+ align-items:center;
+ column-gap:clamp(14px,2.5vw,34px);
+ row-gap:8px;
+ min-height:0;
+ padding-block:16px 12px;
+}
+header>.brand{grid-area:brand;order:initial;white-space:nowrap}
+header>.tools{grid-area:tools;order:initial;justify-self:end;max-width:none;flex-wrap:wrap}
+header>.header-lower{grid-area:lower;min-width:0;justify-content:space-between;padding-top:5px}
+header nav{min-width:0;flex:1 1 auto}
+header .store-search{flex:0 1 280px;width:280px;max-width:100%;margin-inline-start:12px}
+header nav a{min-height:36px}
+.featured-product:focus-within,.file-product:focus-within{outline:2px solid #b8e986;outline-offset:3px}
+.featured-media img{display:block;width:100%;height:100%;object-fit:cover}
+.featured-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.status-card{min-width:0}
+.status-card>div{min-width:0}
+.discord-members{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #b8e98625;border-radius:10px;background:#0b1510;min-width:210px}
+.discord-members>svg{width:25px;height:25px;flex:none;color:#b8e986}
+.discord-members>div{display:grid;line-height:1.35}
+.discord-members strong{font-size:17px;color:#e1f2d4;font-variant-numeric:tabular-nums}
+.discord-members>div span,.members-online{font-size:9px;color:#91a494}
+.members-online{display:inline-flex;align-items:center;gap:5px;margin-inline-start:auto;white-space:nowrap}
+.members-online i{width:7px;height:7px;border-radius:50%;background:#91e46b;box-shadow:0 0 9px #91e46b66}
+.discord-members.members-stale .members-online i{background:#d7b86b;box-shadow:none}
+.nox-back-to-top{z-index:20;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
+.nox-back-to-top.is-visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+@media(max-width:1050px){
+ header{grid-template-columns:auto minmax(0,1fr);column-gap:12px;padding-inline:18px}
+ header>.header-lower{flex-wrap:wrap;justify-content:center}
+ header nav{flex:1 1 100%;order:1}
+ header .store-search{flex:1 1 260px;width:auto;max-width:420px;margin:0;order:2}
+ .discord-members{min-width:0}
+}
+@media(max-width:680px){
+ header{grid-template-columns:minmax(0,1fr) auto;column-gap:8px;padding:12px 15px}
+ header>.brand{gap:7px}
+ header>.tools{gap:6px}
+ header>.header-lower{gap:7px;padding-top:5px}
+ header nav{order:1;flex:1 1 100%;justify-content:flex-start}
+ header .store-search{order:2;flex:1 1 100%;width:100%;max-width:none}
+ .contact{align-items:flex-start}
+ .discord-members{flex:1 1 100%;order:3}
+ .contact .primary{order:4}
+ .featured-product{grid-template-columns:40% minmax(0,1fr)}
+}
+@media(max-width:390px){
+ header .brand small{font-size:7px;letter-spacing:.7px}
+ header .brand img{width:29px;height:29px}
+ header .brand{font-size:15px}
+ .discord-signin{font-size:9px;padding:7px}
+ .featured-product{grid-template-columns:1fr}
+ .featured-media{min-height:0;aspect-ratio:16/9}
+ .featured-content h3{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .nox-back-to-top{transition:none;transform:none}
+}
