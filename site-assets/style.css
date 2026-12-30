@@ -683,3 +683,58 @@ header nav a{min-height:36px}
 @media(max-width:1100px){.resources{grid-template-columns:repeat(3,minmax(0,1fr))}.resources article{min-height:235px}}
 @media(max-width:680px){.resources{grid-template-columns:repeat(2,minmax(0,1fr))}.resources article{min-height:225px;padding:17px}.preview-dialog{padding:10px;border-radius:13px}.preview-stage{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px}.preview-stage>button{width:32px;height:36px;border-radius:9px}.preview-stage>img{max-height:66dvh}}
 @media(max-width:380px){.resources{grid-template-columns:1fr}.resources article{min-height:190px}}
+
+
+/* NOX polish pass: clearer hierarchy, predictable RTL alignment and accessible motion */
+.resources{isolation:isolate}
+.resources article{position:relative;overflow:hidden;direction:inherit;text-align:start;cursor:pointer}
+.resources article::before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:radial-gradient(320px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(173,255,125,.13),transparent 68%);
+ transition:opacity .25s ease
+}
+.resources article:hover::before,.resources article:focus-within::before{opacity:1}
+.resources article>*{position:relative;z-index:1}
+.resources .browse-files{align-self:flex-start;max-width:100%;text-align:start;direction:inherit;line-height:1.7}
+.resources p{max-width:34ch;text-align:start}
+.resources article:focus-visible{outline:2px solid #b5f58b;outline-offset:-3px}
+.resources .resource-icon{flex:0 0 46px;box-shadow:0 8px 24px #0003}
+.resources article .index{font-size:10px;letter-spacing:1px}
+.resources article[data-reveal="pending"]{opacity:0;transform:translateY(16px)}
+.resources article[data-reveal="shown"]{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1),background .25s ease,box-shadow .25s ease}
+.section-heading{gap:16px;align-items:flex-end}
+.section-heading h2{letter-spacing:-.035em;text-wrap:balance}
+.category-breadcrumb{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.product-gallery{min-width:0;overflow:hidden;border:1px solid #ffffff0d;border-radius:13px}
+.gallery-cover{isolation:isolate}
+.gallery-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#02060355,transparent 55%);opacity:.55}
+.gallery-cover:focus-visible,.gallery-thumbs button:focus-visible,.preview-stage button:focus-visible,.preview-toolbar button:focus-visible{outline:2px solid #b5f58b;outline-offset:3px}
+.gallery-badge,.gallery-zoom{z-index:1}
+.gallery-thumbs{scroll-behavior:smooth;overscroll-behavior-inline:contain}
+.gallery-thumbs button{min-width:0;transition:opacity .2s ease,border-color .2s ease,transform .2s ease}
+.gallery-thumbs button:hover{transform:translateY(-2px)}
+.preview-dialog[open]{animation:nox-dialog-in .22s ease-out}
+@keyframes nox-dialog-in{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+.preview-stage img{max-width:100%;user-select:none;-webkit-user-drag:none}
+.preview-stage button{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.preview-stage button:active{transform:scale(.94)}
+.file-product{min-width:0;overflow:hidden;border:1px solid #ffffff12;border-radius:14px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.file-product:hover{transform:translateY(-3px);border-color:#a2ff5740;box-shadow:0 16px 36px #0005}
+.file-product h3{overflow-wrap:anywhere}
+.file-order{transition:transform .2s ease,filter .2s ease}
+.file-order:hover{transform:translateY(-1px);filter:brightness(1.06)}
+a,button,input,select{touch-action:manipulation}
+button:disabled{cursor:not-allowed;opacity:.55}
+:focus-visible{scroll-margin:20px}
+@media(max-width:680px){
+ .resources article{align-items:stretch}
+ .resources .browse-files{align-self:flex-start}
+ .resources p{min-height:0}
+ .section-heading{align-items:flex-start}
+ .preview-dialog{width:calc(100vw - 16px);max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .resources article,.resources article::before,.resources article[data-reveal="shown"],.file-product,.gallery-cover img,.gallery-thumbs button,.preview-dialog[open]{transition:none!important;animation:none!important;transform:none!important}
+ .resources article[data-reveal="pending"]{opacity:1;transform:none}
+ .gallery-thumbs{scroll-behavior:auto}
+}
