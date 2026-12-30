@@ -100,11 +100,17 @@ async function loadFeaturedCatalog(){
    'car-vip':'assets/vip-vehicles.webp',
    'car-police':'assets/police-vehicles.jpg'
   };
-  const sourceProducts=liveProducts?.length?liveProducts:[
-   ...videoProducts.filter(p=>['maps','cars','scripts','pvp'].includes(p.category)),
+  const fixedProducts=[
+   {id:'car-ems',name:'باك مركبات الإسعاف',category:'cars',price:5,page:'cars.html'},
+   {id:'car-vip',name:'باك سيارات VIP',category:'cars',price:5,page:'cars.html'},
+   {id:'car-police',name:'باك مركبات الشرطة',category:'cars',price:5,page:'cars.html'},
    {id:'file-rt',name:'ملفات ريسبكت كاملة',category:'files',price:25,page:'files.html'},
    {id:'file-mt',name:'ملفات MT كاملة',category:'files',price:15,page:'files.html'},
    {id:'file-respect-arena',name:'Respect Arena Files',category:'files',price:15,page:'files.html'}
+  ];
+  const sourceProducts=liveProducts?.length?liveProducts:[
+   ...videoProducts.filter(p=>['maps','cars','scripts','pvp'].includes(p.category)),
+   ...fixedProducts
   ];
   const allProducts=sourceProducts.filter(p=>['maps','cars','scripts','files','pvp'].includes(String(p.category||'').toLowerCase())).map(product=>{
    const category=String(product.category||'').toLowerCase();
@@ -115,7 +121,7 @@ async function loadFeaturedCatalog(){
     price:product.price??video?.price,
     image:video?.poster||fileImages[product.id]||carImages[product.id]||'assets/logo.webp',
     page:product.page||category+'.html',
-    type:category.toUpperCase(),
+    type:({ar:{maps:'خرائط',cars:'سيارات',scripts:'سكربتات',files:'ملفات',pvp:'PVP'},en:{maps:'MAPS',cars:'CARS',scripts:'SCRIPTS',files:'FILES',pvp:'PVP'},fr:{maps:'MAPS',cars:'VÉHICULES',scripts:'SCRIPTS',files:'FICHIERS',pvp:'PVP'},tr:{maps:'HARİTALAR',cars:'ARAÇLAR',scripts:'SCRIPT',files:'DOSYALAR',pvp:'PVP'}}[lang]||{})[category]||category.toUpperCase(),
     category,
     id:product.id
    };
