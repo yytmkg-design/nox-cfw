@@ -601,3 +601,85 @@ header nav a{min-height:36px}
 @media(prefers-reduced-motion:reduce){
  .nox-back-to-top{transition:none;transform:none}
 }
+
+
+/* NOX 2027 visual system — category cards and product preview experience */
+.resources{
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:1px;
+ background:#263326;
+ border:1px solid #263326;
+ border-radius:12px;
+ overflow:hidden;
+}
+.resources article{
+ min-width:0;
+ min-height:260px;
+ padding:clamp(17px,1.8vw,25px);
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ background:
+  radial-gradient(ellipse at 85% 0%,rgba(151,255,83,.09),transparent 55%),
+  linear-gradient(155deg,#121a12 0%,#0b100c 78%);
+ transition:background .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.resources article:hover{
+ position:relative;
+ z-index:1;
+ background:
+  radial-gradient(ellipse at 80% 0%,rgba(151,255,83,.17),transparent 60%),
+  linear-gradient(155deg,#182318,#0c120d);
+ box-shadow:inset 0 0 0 1px #9aff5344,0 12px 32px #0008;
+ transform:translateY(-3px);
+}
+.resources .resource-icon{
+ width:46px;height:46px;
+ display:grid;place-items:center;
+ margin:0 0 25px;
+ border:1px solid #a2ff5733;
+ border-radius:12px;
+ background:#a2ff570d;
+ color:#a2ff57;
+}
+.resources .resource-icon svg{width:27px;height:27px}
+.resources .index{inset-inline-end:18px;top:20px;color:#7b8d73;font-variant-numeric:tabular-nums}
+.resources h3{font-size:clamp(17px,1.5vw,21px);line-height:1.35;min-height:29px}
+.resources .browse-files{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ margin-top:10px;
+ color:#b4f77d;
+ font-size:11px;
+ font-weight:700;
+}
+.resources .browse-files:hover{color:#e1ffd0}
+.resources p{font-size:11px;line-height:1.8;margin:13px 0 17px;min-height:44px}
+.resources small{margin-top:auto;padding-top:12px;border-top:1px solid #ffffff10;width:100%;font-size:8px;letter-spacing:1.5px;color:#879784}
+.preview-dialog{
+ width:min(1100px,94vw);
+ max-width:none;
+ max-height:92dvh;
+ padding:18px;
+ border:1px solid #40513b;
+ border-radius:18px;
+ background:radial-gradient(ellipse at 50% 0%,#1b2a18,#090d0a 70%);
+ color:#f1f5ed;
+ box-shadow:0 30px 100px #000c;
+}
+.preview-dialog::backdrop{background:#020503dc;backdrop-filter:blur(9px)}
+.preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:3px 4px 14px;color:#c9e4b9;letter-spacing:1.5px;font-size:12px}
+.preview-toolbar button{width:38px;height:38px;border:1px solid #40513b;border-radius:10px;background:#121a12;color:#eaf4e4;font-size:24px}
+.preview-stage{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;gap:12px;min-height:220px}
+.preview-stage>img{display:block;width:100%;max-height:70dvh;object-fit:contain;border-radius:10px;background:#050705}
+.preview-stage>button{width:42px;height:42px;border:1px solid #40513b;border-radius:50%;background:#172116;color:#dff6d2;font-size:16px}
+.preview-stage>button:hover,.preview-toolbar button:hover{border-color:#a2ff57;color:#a2ff57}
+#previewCounter{text-align:center;color:#a2b19e;font-size:11px;font-variant-numeric:tabular-nums}
+.gallery-cover{overflow:hidden}
+.gallery-cover img,.gallery-thumbs img{transition:transform .3s ease,filter .3s ease}
+.gallery-cover:hover img{transform:scale(1.035);filter:brightness(1.08)}
+.gallery-thumbs button[aria-pressed="true"]{border-color:#a2ff57;box-shadow:0 0 0 1px #a2ff5755}
+@media(max-width:1100px){.resources{grid-template-columns:repeat(3,minmax(0,1fr))}.resources article{min-height:235px}}
+@media(max-width:680px){.resources{grid-template-columns:repeat(2,minmax(0,1fr))}.resources article{min-height:225px;padding:17px}.preview-dialog{padding:10px;border-radius:13px}.preview-stage{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px}.preview-stage>button{width:32px;height:36px;border-radius:9px}.preview-stage>img{max-height:66dvh}}
+@media(max-width:380px){.resources{grid-template-columns:1fr}.resources article{min-height:190px}}
