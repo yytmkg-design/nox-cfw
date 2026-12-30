@@ -76,9 +76,43 @@ let discordCounts=null;const memberWords={ar:['أعضاء ديسكورد','مت�
 
 for(const link of document.querySelectorAll('header nav a')){const target=link.getAttribute('href');if(target===location.pathname.split('/').pop()||(location.pathname==='/'&&target==='/#resources'))link.setAttribute('aria-current','page');}
 
-const featuredCatalog=[{"name":"باك مركبات الإسعاف","en":"EMS vehicle pack","price":5,"image":"assets/ems-vehicles.png","page":"cars.html","type":"Cars"},{"name":"باك سيارات VIP","en":"VIP vehicle pack","price":5,"image":"assets/vip-vehicles.webp","page":"cars.html","type":"Cars"},{"name":"باك مركبات الشرطة","en":"Police vehicle pack","price":5,"image":"assets/police-vehicles.jpg","page":"cars.html","type":"Cars"},{"name":"Cars 60","en":"Cars 60","price":10,"video":"iggjvAqasBA","page":"cars.html","type":"Cars"},{"name":"باك سيارات","en":"Vehicle pack","price":5,"video":"BXpTL0Kh7-U","page":"cars.html","type":"Cars"},{"name":"ملفات ريسبكت كاملة","en":"Complete Respect files","price":25,"image":"assets/previews/RT/0.jpg","page":"files.html","type":"Files"},{"name":"ملفات MT كاملة","en":"Complete MT files","price":15,"image":"assets/previews/MT/0.jpg","page":"files.html","type":"Files"}];
-let featuredSelection=[];if($('#featuredProducts')){let previous=[];try{previous=JSON.parse(sessionStorage.getItem('nox-featured')||'[]');}catch{}const shuffled=featuredCatalog.map((p,i)=>({...p,id:i}));for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}const fresh=shuffled.filter(p=>!previous.includes(p.id));featuredSelection=[...fresh,...shuffled.filter(p=>previous.includes(p.id))].slice(0,3);sessionStorage.setItem('nox-featured',JSON.stringify(featuredSelection.map(p=>p.id)));}
-function renderFeatured(){if(!$('#featuredProducts'))return;const words={ar:['مختارات من المتجر','تصفّح السيارات ↗','عرض المنتج ↗'],en:['Discover the store','Browse cars ↗','View product ↗'],fr:['À découvrir','Voir les véhicules ↗','Voir le produit ↗'],tr:['Mağazadan seçmeler','Araçları görüntüle ↗','Ürünü görüntüle ↗']}[lang];$('[data-featured-title]').textContent=words[0];$('[data-featured-all]').textContent=words[1];$('#featuredProducts').replaceChildren();for(const product of featuredSelection){const card=document.createElement('article');card.className='featured-product';const media=document.createElement('div');media.className='featured-media';if(product.image){const link=document.createElement('a');link.href=product.page;const img=document.createElement('img');img.src=product.image;img.alt=lang==='ar'?product.name:product.en;img.loading='lazy';link.append(img);media.append(link);}else{const img=document.createElement('img');img.src='assets/logo.webp';img.alt=lang==='ar'?product.name:product.en;img.loading='lazy';media.append(img);}const content=document.createElement('div');content.className='featured-content';const tag=document.createElement('small');tag.textContent=product.type;const title=document.createElement('h3');title.textContent=lang==='ar'?product.name:product.en;const bottom=document.createElement('div');bottom.className='featured-bottom';const price=document.createElement('strong');price.textContent='$'+product.price;const link=document.createElement('a');link.href=product.page;link.textContent=words[2];bottom.append(price,link);content.append(tag,title,bottom);card.append(media,content);$('#featuredProducts').append(card);}}$('#language').addEventListener('change',renderFeatured);renderFeatured();
+const featuredCatalog=[{"name":"باك سيارات","en":"Vehicle pack","price":5,"video":"BXpTL0Kh7-U","page":"cars.html","type":"Cars"}];
+let featuredSelection=[...featuredCatalog];
+async function loadFeaturedCatalog(){
+ if(!$('#featuredProducts'))return;
+ try{
+  const response=await fetch('/product-videos.json',{cache:'no-cache'});
+  if(!response.ok)throw Error('Catalog unavailable');
+  const catalog=await response.json();
+  const latest=(catalog.products||[]).slice().sort((a,b)=>Number(b.id||0)-Number(a.id||0)).slice(0,5).map(product=>({
+   name:product.name,en:product.name,price:product.price??5,image:product.poster||'assets/logo.webp',
+   page:(product.category||'cars')+'.html',type:String(product.category||'cars').toUpperCase(),id:product.id
+  }));
+  featuredSelection=[...featuredCatalog,...latest];
+ }catch(error){featuredSelection=[...featuredCatalog];}
+ renderFeatured();
+}
+function renderFeatured(){
+ if(!$('#featuredProducts'))return;
+ const words={ar:['مختارات من المتجر','تصفّح الأقسام ↗','عرض المنتج ↗'],en:['Discover the store','Browse categories ↗','View product ↗'],fr:['À découvrir','Voir les catégories ↗','Voir le produit ↗'],tr:['Mağazadan seçmeler','Kategorilere göz at ↗','Ürünü görüntüle ↗']}[lang];
+ $('[data-featured-title]').textContent=words[0];$('[data-featured-all]').textContent=words[1];$('[data-featured-all]').href='maps.html';
+ $('#featuredProducts').replaceChildren();
+ for(const product of featuredSelection){
+  const card=document.createElement('article');card.className='featured-product';
+  const media=document.createElement('div');media.className='featured-media';
+  const mediaLink=document.createElement('a');mediaLink.href=product.page+(product.id?'#product-'+product.id:'');
+  const img=document.createElement('img');img.src=product.image||'assets/logo.webp';img.alt=lang==='ar'?product.name:product.en;img.loading='lazy';img.decoding='async';mediaLink.append(img);media.append(mediaLink);
+  const content=document.createElement('div');content.className='featured-content';
+  const tag=document.createElement('small');tag.textContent=product.type;
+  const title=document.createElement('h3');title.textContent=lang==='ar'?product.name:product.en;
+  const bottom=document.createElement('div');bottom.className='featured-bottom';
+  const price=document.createElement('strong');price.textContent='$'+product.price;
+  const link=document.createElement('a');link.href=product.page+(product.id?'#product-'+product.id:'');link.textContent=words[2];
+  bottom.append(price,link);content.append(tag,title,bottom);card.append(media,content);$('#featuredProducts').append(card);
+ }
+}
+$('#language').addEventListener('change',renderFeatured);
+loadFeaturedCatalog();
 
 const noxProductAdminScript=document.createElement('script');noxProductAdminScript.src='/product-admin.js';noxProductAdminScript.defer=true;document.head.append(noxProductAdminScript);
 const noxCategoryAdminScript=document.createElement('script');noxCategoryAdminScript.src='/category-admin.js';noxCategoryAdminScript.defer=true;document.head.append(noxCategoryAdminScript);
