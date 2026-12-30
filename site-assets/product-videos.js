@@ -23,8 +23,8 @@ async function renderProductVideos(){
     for(const item of items){
       const card=document.createElement('article');card.className='file-product catalog-product video-product-card';card.id=`product-${item.id}`;card.dataset.productId=String(item.id);
       const media=document.createElement('div');media.className='catalog-video-wrap';
-      const video=document.createElement('video');video.controls=true;video.preload='metadata';video.playsInline=true;video.poster=item.poster;video.setAttribute('aria-label',item.name);
-      const source=document.createElement('source');source.src=item.url;source.type='video/mp4';video.append(source);
+      const video=document.createElement('video');video.controls=true;video.preload='none';video.playsInline=true;video.poster=item.poster;video.setAttribute('aria-label',item.name);
+      const source=document.createElement('source');source.dataset.src=item.url;source.type='video/mp4';video.append(source);\n      const loadVideo=()=>{if(!source.src){source.src=source.dataset.src;video.load();}};\n      video.addEventListener('play',loadVideo,{once:true});\n      if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loadVideo();observer.disconnect();}},{rootMargin:'450px'});observer.observe(video);}else{video.addEventListener('click',loadVideo,{once:true});}
       const failure=document.createElement('p');failure.className='catalog-video-error';failure.hidden=true;
       const direct=document.createElement('a');direct.href=item.url;direct.target='_blank';direct.rel='noopener';direct.textContent=words.error;
       failure.append(direct);video.addEventListener('error',()=>{failure.hidden=false;});media.append(video,failure);
