@@ -81,21 +81,26 @@ let featuredSelection=[...featuredCatalog];
 async function loadFeaturedCatalog(){
  if(!$('#featuredProducts'))return;
  try{
-  const response=await fetch('/product-videos.json',{cache:'no-cache'});
+  const response=await fetch('/product-videos.json',{cache:'force-cache'});
   if(!response.ok)throw Error('Catalog unavailable');
   const catalog=await response.json();
-  const latest=(catalog.products||[]).slice().sort((a,b)=>Number(b.id||0)-Number(a.id||0)).slice(0,3).map(product=>({
+  const products=catalog.products||[];
+  const categories=['maps','cars','scripts','pvp'];
+  const latest=categories.flatMap(category=>products
+   .filter(product=>product.category===category)
+   .sort((a,b)=>Number(b.id||0)-Number(a.id||0))
+   .slice(0,2));
+  featuredSelection=[...featuredCatalog,...latest.map(product=>({
    name:product.name,en:product.name,price:product.price??5,image:product.poster||'assets/logo.webp',
    page:(product.category||'cars')+'.html',type:String(product.category||'cars').toUpperCase(),id:product.id
-  }));
-  featuredSelection=[...featuredCatalog,...latest];
+  }))];
  }catch(error){featuredSelection=[...featuredCatalog];}
  renderFeatured();
 }
 function renderFeatured(){
  if(!$('#featuredProducts'))return;
  const words={ar:['مختارات من المتجر','تصفّح الأقسام ↗','عرض المنتج ↗'],en:['Discover the store','Browse categories ↗','View product ↗'],fr:['À découvrir','Voir les catégories ↗','Voir le produit ↗'],tr:['Mağazadan seçmeler','Kategorilere göz at ↗','Ürünü görüntüle ↗']}[lang];
- $('[data-featured-title]').textContent=words[0];$('[data-featured-all]').textContent=words[1];$('[data-featured-all]').href='maps.html';
+ $('[data-featured-title]').textContent=words[0];$('[data-featured-all]').textContent=words[1];$('[data-featured-all]').href='/#resources';
  $('#featuredProducts').replaceChildren();
  for(const product of featuredSelection){
   const card=document.createElement('article');card.className='featured-product';
