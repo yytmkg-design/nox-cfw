@@ -286,3 +286,16 @@ html[dir=rtl] .header-lower>.store-search .store-search-label{left:auto;right:11
  .header-lower .members-online{display:flex!important;font-size:8px;margin:0!important;padding:3px 7px}
  .header-lower>.store-search{order:0;flex:0 1 220px;width:220px;max-width:220px;margin:0!important}
 }
+
+/* Discord community stats live in the contact section, not the navigation */
+.contact{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:26px 30px}
+.contact .contact-copy{flex:1 1 220px;min-width:180px}
+.contact .contact-copy h2{margin:0 0 5px}
+.contact .discord-members{flex:0 0 auto;display:flex!important;align-items:center;gap:10px;margin:0!important;padding:10px 14px!important;border:1px solid #a7d88b30!important;border-radius:10px;background:#0c1510;white-space:nowrap}
+.contact .discord-members>svg{width:22px;height:22px}
+.contact .discord-members>div{display:grid;line-height:1.35}
+.contact .discord-members strong{font-size:16px}
+.contact .discord-members [data-members-label]{font-size:9px}
+.contact .members-online{display:flex!important;align-items:center;font-size:10px;margin:0!important;padding:4px 8px;border-radius:20px;background:#a7d88b12}
+.contact .primary{margin-inline-start:0;flex:0 0 auto}
+@media(max-width:650px){.contact{justify-content:center;text-align:center;gap:14px;padding:22px 18px}.contact img{width:54px;height:54px}.contact .contact-copy{flex:1 1 100%}.contact .discord-members{justify-content:center}.contact .primary{width:100%;justify-content:center}}
