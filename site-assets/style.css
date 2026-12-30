@@ -105,3 +105,15 @@ header{flex-wrap:wrap}.store-search{position:relative;order:5;flex:0 1 300px;wid
 /* Keep the store search centered below the navigation instead of pushed to the left. */
 header>.store-search{grid-column:1/-1;grid-row:3;justify-self:center;order:initial;margin:0 auto 14px!important;width:min(100%,270px);flex:0 1 270px}
 @media(max-width:650px){header>.store-search{grid-row:3;width:min(100%,260px);flex-basis:260px;margin:0 auto 12px!important}}
+
+/* Store polish: compact search and balanced featured cards. */
+header>.store-search{width:min(100%,220px);flex-basis:220px}
+header>.store-search input{height:36px;font-size:11px;padding-top:6px;padding-bottom:6px}
+header>.store-search .store-search-label{font-size:21px}
+@media(max-width:650px){header>.store-search{width:min(100%,210px);flex-basis:210px;margin-bottom:8px!important}header>.store-search input{height:34px}}
+.featured-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.featured-content{padding:14px 16px}
+.featured-content h3{font-size:16px;line-height:1.5;margin:8px 0 14px}
+.featured-media{aspect-ratio:16/9}
+@media(max-width:700px){.featured-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.featured-content{padding:12px}.featured-content h3{font-size:14px}.featured-bottom strong{font-size:21px}.featured-bottom a{font-size:9px;padding:7px 9px}}
+@media(max-width:420px){.featured-products{grid-template-columns:1fr}}
