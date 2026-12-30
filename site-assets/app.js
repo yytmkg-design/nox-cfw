@@ -106,23 +106,37 @@ async function loadFeaturedCatalog(){
    {id:'file-mt',name:'ملفات MT كاملة',category:'files',price:15,page:'files.html'},
    {id:'file-respect-arena',name:'Respect Arena Files',category:'files',price:15,page:'files.html'}
   ];
-  const allProducts=sourceProducts.filter(p=>['maps','cars','scripts','files','pvp'].includes(p.category)).map(product=>{
+  const allProducts=sourceProducts.filter(p=>['maps','cars','scripts','files','pvp'].includes(String(p.category||'').toLowerCase())).map(product=>{
+   const category=String(product.category||'').toLowerCase();
    const video=videoProducts.find(item=>String(item.id)===String(product.id));
    return {
     name:product.name||video?.name||String(product.id),
     en:product.name||video?.name||String(product.id),
-    price:product.price??video?.price??5,
+    price:product.price??video?.price,
     image:video?.poster||fileImages[product.id]||carImages[product.id]||'assets/logo.webp',
-    page:product.page||product.category+'.html',
-    type:product.category.toUpperCase(),
+    page:product.page||category+'.html',
+    type:category.toUpperCase(),
+    category,
     id:product.id
    };
   });
-  for(let i=allProducts.length-1;i>0;i--){
+  const categories=[...new Set(allProducts.map(product=>product.category))];
+  for(let i=categories.length-1;i>0;i--){
    const j=Math.floor(Math.random()*(i+1));
-   [allProducts[i],allProducts[j]]=[allProducts[j],allProducts[i]];
+   [categories[i],categories[j]]=[categories[j],categories[i]];
   }
-  featuredSelection=allProducts.slice(0,3);
+  const selected=[];
+  for(const category of categories){
+   const choices=allProducts.filter(product=>product.category===category&&!selected.includes(product));
+   if(choices.length){selected.push(choices[Math.floor(Math.random()*choices.length)]);}
+   if(selected.length===3)break;
+  }
+  if(selected.length<3){
+   const remaining=allProducts.filter(product=>!selected.includes(product));
+   for(let i=remaining.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[remaining[i],remaining[j]]=[remaining[j],remaining[i]];}
+   selected.push(...remaining.slice(0,3-selected.length));
+  }
+  featuredSelection=selected;
  }catch(error){featuredSelection=[...featuredCatalog];}
  renderFeatured();
 }
@@ -140,7 +154,59 @@ function renderFeatured(){
   const tag=document.createElement('small');tag.textContent=product.type;
   const title=document.createElement('h3');title.textContent=lang==='ar'?product.name:product.en;
   const bottom=document.createElement('div');bottom.className='featured-bottom';
-  const price=document.createElement('strong');price.textContent='$'+product.price;
+  const price=document.createElement('strong');price.textContent=product.price==null?'—':'
+  const link=document.createElement('a');link.href=product.page+(product.id?'#product-'+product.id:'');link.textContent=words[2];
+  bottom.append(price,link);content.append(tag,title,bottom);card.append(media,content);$('#featuredProducts').append(card);
+ }
+}
+$('#language').addEventListener('change',renderFeatured);
+loadFeaturedCatalog();
+
+const noxProductAdminScript=document.createElement('script');noxProductAdminScript.src='/product-admin.js';noxProductAdminScript.defer=true;document.head.append(noxProductAdminScript);
+const noxCategoryAdminScript=document.createElement('script');noxCategoryAdminScript.src='/category-admin.js';noxCategoryAdminScript.defer=true;document.head.append(noxCategoryAdminScript);
+
+
+// Live storefront metrics and quality-of-life navigation.
+const homeMetricWords={
+ ar:{products:'منتج',previews:'معاينة فيديو',sections:'أقسام',access:'تصفح المتجر',description:'اكتشف خرائط ومركبات وسكربتات وملفات FiveM — معاينات واضحة وتصفح أسرع.',browse:'اكتشف المتجر',contact:'تواصل عبر ديسكورد'},
+ en:{products:'products',previews:'video previews',sections:'categories',access:'store access',description:'Explore FiveM maps, vehicles, scripts and files with clear previews and faster browsing.',browse:'Explore the store',contact:'Contact on Discord'},
+ fr:{products:'produits',previews:'aperçus vidéo',sections:'catégories',access:'accès boutique',description:'Découvrez maps, véhicules, scripts et fichiers FiveM avec des aperçus et une navigation rapide.',browse:'Explorer la boutique',contact:'Contacter sur Discord'},
+ tr:{products:'ürün',previews:'video önizlemesi',sections:'kategori',access:'mağazaya erişim',description:'FiveM haritalarını, araçlarını, scriptlerini ve dosyalarını kolayca keşfet.',browse:'Mağazayı keşfet',contact:'Discord üzerinden iletişim'}
+};
+function renderHomeCopy(){
+ const words=homeMetricWords[lang]||homeMetricWords.ar;
+ const set=(selector,value)=>document.querySelectorAll(selector).forEach(node=>node.textContent=value);
+ set('[data-home-description]',words.description);set('[data-home-browse]',words.browse);
+ set('[data-intro-discord]',words.contact);set('[data-metric-products]',words.products);
+ set('[data-metric-previews]',words.previews);set('[data-metric-sections]',words.sections);set('[data-metric-access]',words.access);
+}
+async function loadHomeMetrics(){
+ if(!document.querySelector('.store-metrics'))return;
+ try{
+  const [catalogResponse,videoResponse]=await Promise.all([fetch('/api/catalog',{cache:'no-store'}),fetch('/product-videos.json',{cache:'no-cache'})]);
+  const catalog=catalogResponse.ok?await catalogResponse.json():null;
+  const videos=videoResponse.ok?await videoResponse.json():{products:[]};
+  const products=catalog?.products?.length??((videos.products||[]).length+3);
+  const total=document.querySelector('[data-store-total]'),previews=document.querySelector('[data-store-previews]');
+  if(total)total.textContent=products.toLocaleString(lang);
+  if(previews)previews.textContent=(videos.products||[]).length.toLocaleString(lang);
+ }catch(error){const total=document.querySelector('[data-store-total]'),previews=document.querySelector('[data-store-previews]');if(total)total.textContent='—';if(previews)previews.textContent='—';}
+}
+renderHomeCopy();loadHomeMetrics();
+$('#language').addEventListener('change',renderHomeCopy);
+
+const backToTop=document.createElement('button');
+backToTop.type='button';backToTop.className='nox-back-to-top';backToTop.setAttribute('aria-label','Back to top');backToTop.textContent='↑';
+backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.body.append(backToTop);
+const updateBackToTop=()=>backToTop.classList.toggle('is-visible',window.scrollY>480);
+window.addEventListener('scroll',updateBackToTop,{passive:true});updateBackToTop();
+
+if('IntersectionObserver' in window){
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target);}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+ document.querySelectorAll('main>.section,main>.payment-section,main>.contact,main>.category-products-section,main>.cars-section,main>.pvp-section').forEach(section=>{section.classList.add('nox-reveal');revealObserver.observe(section);});
+}
++product.price;
   const link=document.createElement('a');link.href=product.page+(product.id?'#product-'+product.id:'');link.textContent=words[2];
   bottom.append(price,link);content.append(tag,title,bottom);card.append(media,content);$('#featuredProducts').append(card);
  }
