@@ -34,51 +34,46 @@
   let stage='تهيئة الرفع';
   try{
    const init=await api('/api/storage/multipart/init','POST',{productId,name:file.name,size:file.size});
-   if(!init.uploadId||!Array.isArray(init.urls)||!init.urls.length||!init.partSize)throw Error('خادم التخزين أعاد بيانات رفع غير مكتملة');
-   stage='رفع أجزاء الملف';uploadLabel.textContent='جارٍ رفع الملف…';
-   const parts=new Array(init.urls.length);let next=0,done=0;
-   async function worker(){
-    while(true){
-     const i=next++;if(i>=init.urls.length)return;
-     const part=init.urls[i],chunk=file.slice((part.partNumber-1)*init.partSize,Math.min(file.size,part.partNumber*init.partSize));
-     let etag,lastError,partLoaded=0;
-     for(let attempt=1;attempt<=4;attempt++){
-      try{
-       partLoaded=0;
-       etag=await new Promise((resolve,reject)=>{
-        const xhr=new XMLHttpRequest();
-        xhr.open('PUT',part.url,true);
-        xhr.upload.onprogress=event=>{
-         if(!event.lengthComputable)return;
-         const loaded=Math.min(chunk.size,event.loaded);
-         done+=loaded-partLoaded;partLoaded=loaded;
-         const percent=Math.min(99,Math.floor(done/file.size*100));
-         progress.value=percent;progressText.textContent=percent+'%';
-        };
-        xhr.onload=()=>{
-         if(xhr.status<200||xhr.status>=300)return reject(Error('R2 HTTP '+xhr.status));
-         const value=xhr.getResponseHeader('ETag');
-         if(!value)return reject(Error('لم يصل ETag من Cloudflare R2؛ تحقق من CORS وExpose-Headers: ETag'));
-         resolve(value);
-        };
-        xhr.onerror=()=>reject(Error('انقطع الاتصال أثناء رفع الجزء '+part.partNumber));
-        xhr.ontimeout=()=>reject(Error('انتهت مهلة رفع الجزء '+part.partNumber));
-        xhr.timeout=180000;
-        xhr.send(chunk);
-       });
-       break;
-      }catch(error){
-       done-=partLoaded;partLoaded=0;lastError=error;
-       const percent=Math.min(99,Math.floor(done/file.size*100));
-       progress.value=percent;progressText.textContent=percent+'%';
-       if(attempt===4)throw Error('الجزء '+part.partNumber+' لم يرفع بعد 4 محاولات: '+(error?.message||'network error'));
-       await new Promise(resolve=>setTimeout(resolve,1000*attempt));
+   if(!init.uploadId)throw Error('خادم التخزين لم يُرجع معرّف جلسة الرفع');
+   let parts=[];
+   if(init.mode==='single'){
+    if(!init.url)throw Error('خادم التخزين لم يُرجع رابط رفع الملف');
+    stage='رفع الملف إلى التخزين';uploadLabel.textContent='جارٍ رفع الملف…';
+    await new Promise((resolve,reject)=>{
+     const xhr=new XMLHttpRequest();xhr.open('PUT',init.url,true);
+     xhr.upload.onprogress=event=>{if(!event.lengthComputable)return;const percent=Math.min(99,Math.floor(event.loaded/file.size*100));progress.value=percent;progressText.textContent=percent+'%';};
+     xhr.onload=()=>{if(xhr.status<200||xhr.status>=300)return reject(Error('R2 HTTP '+xhr.status));resolve();};
+     xhr.onerror=()=>reject(Error('تعذر الاتصال بـ Cloudflare R2؛ تحقق من CORS واسم النطاق المسموح'));
+     xhr.ontimeout=()=>reject(Error('انتهت مهلة رفع الملف'));
+     xhr.timeout=600000;xhr.send(file);
+    });
+   }else{
+    if(!Array.isArray(init.urls)||!init.urls.length||!init.partSize)throw Error('خادم التخزين أعاد بيانات رفع غير مكتملة');
+    stage='رفع أجزاء الملف';uploadLabel.textContent='جارٍ رفع الملف…';
+    parts=new Array(init.urls.length);let next=0,done=0;
+    async function worker(){
+     while(true){
+      const i=next++;if(i>=init.urls.length)return;
+      const part=init.urls[i],chunk=file.slice((part.partNumber-1)*init.partSize,Math.min(file.size,part.partNumber*init.partSize));
+      let etag,partLoaded=0;
+      for(let attempt=1;attempt<=4;attempt++){
+       try{
+        partLoaded=0;
+        etag=await new Promise((resolve,reject)=>{
+         const xhr=new XMLHttpRequest();xhr.open('PUT',part.url,true);
+         xhr.upload.onprogress=event=>{if(!event.lengthComputable)return;const loaded=Math.min(chunk.size,event.loaded);done+=loaded-partLoaded;partLoaded=loaded;const percent=Math.min(99,Math.floor(done/file.size*100));progress.value=percent;progressText.textContent=percent+'%';};
+         xhr.onload=()=>{if(xhr.status<200||xhr.status>=300)return reject(Error('R2 HTTP '+xhr.status));const value=xhr.getResponseHeader('ETag');if(!value)return reject(Error('لم يصل ETag من Cloudflare R2؛ تحقق من CORS وExpose-Headers: ETag'));resolve(value);};
+         xhr.onerror=()=>reject(Error('انقطع الاتصال أثناء رفع الجزء '+part.partNumber));
+         xhr.ontimeout=()=>reject(Error('انتهت مهلة رفع الجزء '+part.partNumber));
+         xhr.timeout=180000;xhr.send(chunk);
+        });break;
+       }catch(error){done-=partLoaded;partLoaded=0;const percent=Math.min(99,Math.floor(done/file.size*100));progress.value=percent;progressText.textContent=percent+'%';if(attempt===4)throw Error('الجزء '+part.partNumber+' لم يرفع بعد 4 محاولات: '+(error?.message||'network error'));await new Promise(resolve=>setTimeout(resolve,1000*attempt));}
       }
+      parts[i]={PartNumber:part.partNumber,ETag:etag};
      }
-     parts[i]={PartNumber:part.partNumber,ETag:etag};
     }
+    await Promise.all(Array.from({length:Math.min(3,init.urls.length)},worker));
    }
-   await Promise.all(Array.from({length:Math.min(3,init.urls.length)},worker));
    stage='اعتماد الملف في التخزين';uploadLabel.textContent='جارٍ حفظ الملف وربطه بالمنتج…';
    const completed=await api('/api/storage/multipart/complete','POST',{uploadId:init.uploadId,parts});
    if(!completed.ok)throw Error('لم يؤكد الخادم حفظ الملف');
