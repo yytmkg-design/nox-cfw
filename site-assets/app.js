@@ -76,7 +76,7 @@ let discordCounts=null;const memberWords={ar:['أعضاء ديسكورد','مت�
 
 for(const link of document.querySelectorAll('header nav a')){const target=link.getAttribute('href');if(target===location.pathname.split('/').pop()||(location.pathname==='/'&&target==='/#resources'))link.setAttribute('aria-current','page');}
 
-const featuredCatalog=[{"name":"باك سيارات","en":"Vehicle pack","price":5,"video":"BXpTL0Kh7-U","page":"cars.html","type":"Cars"}];
+const featuredCatalog=[];
 let featuredSelection=[...featuredCatalog];
 async function loadFeaturedCatalog(){
  if(!$('#featuredProducts'))return;
