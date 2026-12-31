@@ -37,7 +37,7 @@ assert.doesNotMatch(landing,/youtube|youtu\\.be/i);
 const sitemap=await app1(req('/sitemap.xml'));
 assert.equal(sitemap.headers.get('content-type'),'application/xml; charset=utf-8');
 const sitemapXml=await sitemap.text();
-assert.deepEqual([...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]),['https://nox.example/','https://nox.example/watch/fivem-cars']);
+assert.deepEqual([...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]),['https://nox.example/']);
 assert.match(sitemapXml,/<image:loc>https:\/\/nox\.example\/assets\/logo\.webp<\/image:loc>/);
 const watch=await app1(req('/watch/fivem-cars'));
 assert.equal(watch.status,302);
